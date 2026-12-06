@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}*,*::before,*::after{box-sizing:border-box}img{max-width:100%}</style>
+<title>AGRB Final Study Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column, sticky chapter nav, each chapter = "get it / know cold / traps / slides" */
+:root{
+  --bg:#f6f8f3; --surface:#ffffff; --fg:#1d2a1f; --muted:#5b6a5d; --line:#dbe3d6;
+  --accent:#2f6b3a; --accent-soft:#e3efe2; --wheat:#b7791f; --wheat-soft:#fbf0dc;
+  --rev:#1f7a4a; --exp:#b4412f; --asset:#1f5f8b; --liab:#8b4a1f; --eq:#6b3f8b;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121813; --surface:#1a221b; --fg:#e4ece2; --muted:#9db09f; --line:#2c3a2e;
+  --accent:#7cc48a; --accent-soft:#1f3323; --wheat:#e2a948; --wheat-soft:#33280f;
+  --rev:#6fd39c; --exp:#f08a77; --asset:#7cb8e6; --liab:#e0a070; --eq:#c49ce6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121813; --surface:#1a221b; --fg:#e4ece2; --muted:#9db09f; --line:#2c3a2e;
+  --accent:#7cc48a; --accent-soft:#1f3323; --wheat:#e2a948; --wheat-soft:#33280f;
+  --rev:#6fd39c; --exp:#f08a77; --asset:#7cb8e6; --liab:#e0a070; --eq:#c49ce6; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:860px;margin:0 auto;padding-block:0 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.65rem;font-weight:800;margin-top:3.2rem;padding-top:1rem;border-top:2px solid var(--fg)}
+h3{font-size:1.1rem;font-weight:600;margin-top:1.6rem}
+p,li{max-width:68ch}
+a{color:var(--accent)}
+code,.num{font-family:var(--mono);font-size:.92em}
+.eyebrow{font:600 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header.top{padding-block:2.4rem 1.2rem;display:grid;gap:.8rem}
+header.top p{color:var(--muted);margin:0}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding:.55rem max(16px,env(safe-area-inset-right,0px)) .55rem max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--fg);font-size:.82rem;font-weight:600;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-soft);border-color:var(--accent);outline:none}
+.chapnum{font-family:var(--mono);color:var(--wheat);font-size:.9rem;display:block;margin-bottom:.3rem}
+.bigidea{font-size:1.08rem;background:var(--accent-soft);padding:1rem 1.1rem;border-radius:6px;margin-top:1rem}
+.bigidea b{color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.grid2>*{min-width:0}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem}
+.box h4{margin:0 0 .4rem;font:600 .78rem/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.box ul{margin:0;padding-left:1.1rem}
+.trap{background:var(--wheat-soft);border-left:4px solid var(--wheat);padding:.75rem 1rem;border-radius:0 6px 6px 0;margin-top:1rem}
+.trap b:first-child{color:var(--wheat)}
+.slides{font-size:.88rem;color:var(--muted);margin-top:1rem;line-height:1.8}
+.slides .s{font-family:var(--mono);font-weight:600;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 .35rem;white-space:nowrap}
+.skip{font-size:.88rem;color:var(--muted);margin-top:.6rem}
+.skip b{color:var(--fg)}
+.tbl{overflow-x:auto;margin-top:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--accent-soft)}
+td.n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:600;border-top:2px solid var(--fg)}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);padding:.25rem .4rem;border-radius:3px;color:var(--surface);vertical-align:1px}
+.t-rev{background:var(--rev)}.t-exp{background:var(--exp)}.t-a{background:var(--asset)}.t-l{background:var(--liab)}.t-e{background:var(--eq)}.t-x{background:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:.6rem;margin-top:1rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:start}
+.steps li::before{content:counter(s);font:800 1.1rem/1.6rem var(--display);color:var(--surface);background:var(--accent);border-radius:50%;width:1.7rem;height:1.7rem;text-align:center}
+.annot{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;line-height:2;margin-top:1rem}
+.annot mark{background:none;color:inherit;border-bottom:2px solid;padding:0 1px}
+.annot mark.rev{border-color:var(--rev)}.annot mark.exp{border-color:var(--exp)}
+.annot sup{font:600 .66rem var(--mono);color:var(--muted);margin-left:2px}
+.warn{border:2px solid var(--exp);border-radius:6px;padding:.9rem 1rem;margin-top:1rem}
+.warn b:first-child{color:var(--exp)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.7rem 1rem;margin-top:.6rem}
+details summary{cursor:pointer;font-weight:500;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"Q";font:600 .75rem var(--mono);color:var(--surface);background:var(--wheat);border-radius:3px;padding:.15rem .35rem;margin-right:.55rem}
+details[open] summary{margin-bottom:.4rem}
+details .ans{color:var(--muted)}
+details .ans b{color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.formula{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin-top:.8rem;font-size:.9rem;line-height:1.9;overflow-x:auto}
+.lead{font-size:1.04rem;margin-top:1rem}
+.sl{margin-top:1.6rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.sl h3{margin-top:0;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.sl ul,.sl ol{padding-left:1.25rem}
+.s{font-family:var(--mono);font-weight:600;font-size:.78rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.1rem .4rem;white-space:nowrap}
+.sl h3 .s{background:var(--wheat-soft);border-color:var(--wheat);color:var(--wheat)}
+.ex{font-size:.93rem;border-left:3px solid var(--accent);padding-left:.8rem}
+.pic{font-size:.88rem;color:var(--muted);font-style:italic}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--wheat);border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin-bottom:1.2rem;display:grid;gap:.5rem}
+.notice p{margin:0}
+.star-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.star{display:inline-block;text-decoration:none;font-weight:600;color:var(--surface);background:var(--accent);padding:.45rem .9rem;border-radius:999px}
+.star:hover,.star:focus-visible{filter:brightness(1.1);outline:2px solid var(--accent);outline-offset:2px}
+.star-how{font-size:.85rem;color:var(--muted)}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">AGRB 210 · Final exam · Chapters 9–15</span>
+  <h1>AGRB Final Study Guide</h1>
+  <p>Each chapter is taught slide by slide, in the same order as the PPT. Open the PPT next to this page. When you see a slide tag like <span class="s">S 5</span>, look at that slide, then read the explanation here. Picture-only slides are marked so you can skip them quickly.</p>
+</header>
+
+<div class="notice" role="note">
+  <p><b>Use this together with the lecture slides.</b> This page is a study aid made by a student, not official course material. It follows the PPTs slide by slide, so keep them open while you read. I tried hard to get everything right, but mistakes can happen, and I can't take responsibility for anyone's exam results. If something here disagrees with the slides or the instructor, trust the slides and the instructor.</p>
+  <p class="star-row"><span>If this helped you, a star on GitHub would mean a lot.</span> <a class="star" href="https://github.com/Unknown-404-code/agrb-final-study-guide" target="_blank" rel="noopener">★ Star the repo</a></p>
+  <p class="star-how">On the repo page, click the <b>Star</b> button at the top right. You need to be signed in to GitHub.</p>
+</div>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#plan">Plan</a>
+  <a href="#c9">Ch 9</a><a href="#c10">Ch 10</a><a href="#c11">Ch 11</a><a href="#c12">Ch 12</a><a href="#c13">Ch 13</a><a href="#c14">Ch 14</a><a href="#c15">Ch 15</a><a href="#read">Read Qs fast</a><a href="#calc">Calculations</a><a href="#quiz">Self-test</a>
+</nav>
+
+<!-- ============ PLAN ============ -->
+<section id="plan">
+<h2>How to use this in the next 3 days</h2>
+<ol class="steps">
+  <li><div><b>Today (Dec 6): chapters 9, 10, 11.</b> About 2½ hours. Go slide by slide with the PPT open. At the end of each chapter, read the "traps" box and try to explain the chapter out loud in 2 minutes.</div></li>
+  <li><div><b>Dec 7: chapters 12, 13, 14.</b> About 2½ hours. Give chapter 14 the most time: the calculation questions are built on it.</div></li>
+  <li><div><b>Dec 8: chapter 15, then calculations and the self-test.</b> Read <a href="#read">Read Qs fast</a> and <a href="#calc">Calculations</a>, redo both sample questions on paper without looking, then do the <a href="#quiz">self-test</a>. Reopen the chapter for anything you miss.</div></li>
+</ol>
+<div class="trap"><b>The instructor's MCQ style.</b> The in-slide questions (9.1–9.3, 14.1) are short "apply the definition" questions with 3–4 options. Expect the same: a scenario plus "which type / which term is this?" Understanding the <i>difference between paired terms</i> (risk vs uncertainty, horizontal vs vertical, hygiene vs motivator…) is the single most useful thing to study.</div>
+</section>
+
+<!-- ============ CH 9 ============ -->
+<section id="c9">
+<h2><span class="chapnum">Chapter 9 · 23 slides · about 45 min</span>Management of a Farm Operation</h2>
+<p class="lead">This chapter answers two questions: <b>how does a farmer run a farm as a business</b>, and <b>how do we know if it's making money?</b> The first half is ideas (what a farm manager decides). The second half is simple maths (revenue, cost, profit), which you'll use again in the calculation questions.</p>
+
+<div class="sl"><h3><span class="s">S 2</span>What you should be able to do</h3>
+<p>Four goals: describe what a farm manager decides, understand profitability, explain enterprise selection, and calculate revenue, cost and profit. Every section below matches one of these.</p></div>
+
+<div class="sl"><h3><span class="s">S 3–4</span>A farm is a business that turns inputs into outputs</h3>
+<p>Your instructor calls a farm an <b>economic unit</b>. That just means a business. Like a factory, it takes things in and produces things out:</p>
+<ul>
+<li><b>Inputs</b> are called the <b>factors of production</b>: <b>land</b> (soil, space), <b>water</b>, <b>labour</b> (people's work), and <b>capital</b> (money, plus things bought with money: tractors, greenhouses, seeds, pumps).</li>
+<li><b>Outputs</b> are what the farm sells: crops, milk, meat, eggs.</li>
+<li>Natural resources (sun, soil, rain) and man-made things (machines, fertilizer) work together to make the output.</li>
+</ul>
+<p>How well the inputs are combined depends on the <b>manager's skill</b>. Two farms with the same land and water can earn very different profits because one is managed better.</p>
+<p>The last line of slide 3 matters: a farm is like any other business, but <b>decisions are harder because of uncertainty</b>. A juice factory knows a machine fills 1,000 bottles an hour. A farmer cannot know how big the harvest will be, because weather, pests and prices can all change. This idea leads into chapter 10.</p>
+<p class="pic">Slide 4 is a diagram of the same idea: inputs → farm → outputs.</p></div>
+
+<div class="sl"><h3><span class="s">S 5</span>The 4 economic decisions (very testable)</h3>
+<p>Farm management exists to help the farmer solve management problems. Every farmer has to answer four questions:</p>
+<div class="tbl"><table>
+<tr><th>Decision</th><th>Meaning</th><th>Example (date farm in Al Ain)</th></tr>
+<tr><td><b>What</b> to produce</td><td>Which crop or animal</td><td>Dates, or switch some land to tomatoes?</td></tr>
+<tr><td><b>How</b> to produce</td><td>The mix of factors: more machines or more workers, drip or flood irrigation</td><td>Hire 5 more workers, or buy a harvesting machine?</td></tr>
+<tr><td><b>How much</b> to produce</td><td>Quantity or scale</td><td>Plant 500 palms or 1,000?</td></tr>
+<tr><td><b>When</b> to buy and sell</td><td>Timing</td><td>Sell at harvest, or store and sell in Ramadan when prices are higher?</td></tr>
+</table></div>
+<p>Why must farmers choose at all? Because resources are <b>limited (scarce)</b>. There isn't enough land, labour and money to do everything, so every choice gives something up.</p>
+<p class="ex"><b>On the exam:</b> expect a short scenario with "which decision is this?" Look for the key word: crop type = what; method or mix = how; quantity = how much; timing = when.</p></div>
+
+<div class="sl"><h3><span class="s">S 6–7</span>What farm management is, and its goal</h3>
+<p><b>Farm management</b> is running the farm business: organizing and coordinating people (labour), materials and processes to reach the farm's goals.</p>
+<p>The slide says farm management is about decisions that affect the farm's <b>objective function</b>. That's a fancy name for <b>the desired outcome</b>, meaning what the farm is trying to achieve.</p>
+<p>For a <b>commercial farm</b> (one that sells its produce), the main objective is <b>profit maximization</b>: earning as much profit as possible. (A family growing food just to eat would have a different goal. That's why the slide says "commercial".)</p>
+<p class="pic">Slide 7 is a picture only.</p></div>
+
+<div class="sl"><h3><span class="s">S 8</span>Farm management is microeconomics</h3>
+<p>Economics has two levels. <b>Microeconomics</b> studies one business or person. <b>Macroeconomics</b> studies the whole country (inflation, GDP). Farm management is <b>microeconomics</b>, because it looks at how <b>one farm</b> allocates its own scarce resources between its activities, and plans how to use them.</p>
+<p>The main concern is the <b>farm as a whole unit</b>: how all the parts work together. That includes:</p>
+<ul><li>which enterprises to combine (crops, livestock)</li><li>which crops and varieties to grow</li><li>which animals to raise</li><li>how much fertilizer to apply, and so on</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 9</span>Profitability</h3>
+<p><b>Profitability</b> is the business's <i>ability</i> to earn a profit. <b>Profit</b> is what's left of revenue after paying all the costs:</p>
+<div class="formula">Profit = Revenue − Costs</div>
+<p>So there are only two ways to raise profit: <b>bring in more revenue</b> or <b>cut costs</b>. The slide stresses the second: <b>decreasing costs increases profits</b>. Good management raises profit by doing both.</p></div>
+
+<div class="sl"><h3><span class="s">S 10</span>How to calculate revenue</h3>
+<div class="formula">Revenue (total sales) = Price × Quantity sold</div>
+<p>Slide example: a farmer sells 3 pumpkins at 100 AED each, so 3 × 100 = <b>300 AED a day</b>. For a month (the slides use <b>30 days</b>), 300 × 30 = <b>9,000 AED</b>.</p>
+<p class="ex"><b>Watch for:</b> "per day" figures asked "per month". Multiply by 30. Forgetting this is the most common wrong answer.</p></div>
+
+<div class="sl"><h3><span class="s">S 11–12</span>What costs look like on real farms (skim)</h3>
+<p>Two US tables show where farm money goes. You don't need the numbers. The takeaway: the biggest costs are <b>feed</b>, <b>labour</b>, buying livestock, and farm services. Fertilizer, seeds, interest, rent and fuel are smaller. These are the "costs" in Profit = Revenue − Costs.</p></div>
+
+<div class="sl"><h3><span class="s">S 13–14</span>Enterprise selection</h3>
+<p>An <b>enterprise</b> is one production activity in the farm business: one crop, or one type of livestock. A farm growing corn, soybeans and hay and raising cattle has <b>4 enterprises</b>. All of them together are the <b>enterprise mix</b>, and they run at the same time.</p>
+<p>The manager's job is to make sure the mix works efficiently together, so they share labour, land and machinery without getting in each other's way. (An example of my own, not from the slides: cattle manure fertilizes the corn, and corn stalks feed the cattle.)</p>
+<p>"Enterprise selection" means choosing <i>which</i> enterprises to run. It's the "what to produce" decision from slide 5.</p>
+<p class="pic">Slide 14 is a picture asking you to count the enterprises on a farm. Count each separate crop or animal type.</p></div>
+
+<div class="sl"><h3><span class="s">S 15–20</span>Practice questions (the instructor's own exam style)</h3>
+<ul>
+<li><b>9.1:</b> revenue 8,000 and costs 6,000 → profit = 8,000 − 6,000 = <b>2,000</b> (C).</li>
+<li><b>9.2:</b> strawberries 5 kg × 30 = 150, tomatoes 10 kg × 10 = 100 → <b>250 AED a day</b> (B). With an enterprise mix, work out each enterprise's revenue and then add them up.</li>
+<li><b>9.3:</b> monthly revenue 250 × 30 = 7,500; costs 100 × 30 = 3,000; profit <b>4,500</b> (B). Option A forgot to multiply the cost by 30. Option C added instead of subtracting. This is how the wrong options are built.</li>
+</ul></div>
+
+<div class="sl"><h3><span class="s">S 21–23</span>Design-your-farm worked example</h3>
+<p>Slide 21 is a table of crops with yield, price and cost per ton. Slide 23 walks through apples in three steps:</p>
+<div class="formula">
+1. Production = Area × Yield = 10 ha × 65 tons/ha = 650 tons<br>
+2. Revenue = Price × Quantity = $418 × 650 = $271,700<br>
+3. Costs = Quantity × Cost per ton = 650 × $296 = $192,400<br>
+Profit = 271,700 − 192,400 = $79,300
+</div>
+<p><b>ha</b> = hectare (a unit of land area). <b>Yield</b> = how much one hectare produces. With more than one crop (apples, garlic, corn), do the three steps for each and add up the profits.</p></div>
+
+<div class="trap"><b>Chapter 9 traps:</b> micro (one farm) vs macro (whole economy). "Objective function" = desired outcome = profit maximization. Day vs month: multiply by 30.</div>
+</section>
+
+<!-- ============ CH 10 ============ -->
+<section id="c10">
+<h2><span class="chapnum">Chapter 10 · 17 slides · about 40 min</span>Risk Management</h2>
+<p class="lead">Chapter 9 said farming is harder than other businesses because of uncertainty. This chapter explains that properly: <b>what risk is, how people feel about it, the difference between risk and uncertainty, and how farmers protect themselves</b>. Exam questions here are mostly "is this risk or uncertainty?" and "which risk preference is this?"</p>
+
+<div class="sl"><h3><span class="s">S 2–3</span>Goals</h3>
+<p>Describe risk and the 3 risk preferences, explain risk vs uncertainty, explain why farming is risky, and know the main sources of risk. Slide 3 is a video title (skip).</p></div>
+
+<div class="sl"><h3><span class="s">S 4</span>What risk is, and the 3 risk preferences</h3>
+<p><b>Risk is the chance that a loss may occur.</b> Not a guaranteed loss, just the possibility.</p>
+<p>People react to risk differently. That attitude is called <b>risk preference</b>, and it shapes how investors and farmers make decisions:</p>
+<div class="tbl"><table>
+<tr><th>Type</th><th>Meaning</th><th>Farm example</th></tr>
+<tr><td><b>Risk loving</b> (risk seeking)</td><td>Open to riskier options for a chance of a bigger reward</td><td>Plants an expensive new crop that could earn double, or fail</td></tr>
+<tr><td><b>Risk averse</b></td><td>Avoids risk and prefers a safe, sure result</td><td>Keeps the traditional crop with a steady price even if profit is lower</td></tr>
+<tr><td><b>Risk neutral</b></td><td>Indifferent: doesn't care whether it's risky or safe</td><td>Happy with either option as long as the average result is the same</td></tr>
+</table></div></div>
+
+<div class="sl"><h3><span class="s">S 5</span>The coin-toss example</h3>
+<p>The instructor offers a bet: call a coin flip. Right = +5 points of extra credit. Wrong = −2 points. You can also refuse to play.</p>
+<ul><li>You take the bet because +5 is tempting → <b>risk loving</b>.</li>
+<li>You refuse because you don't want to risk <i>any</i> points → <b>risk averse</b>.</li>
+<li>You honestly don't care either way → <b>risk neutral</b> ("indifferent to risk").</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 6–8</span>Risk vs uncertainty (the most important idea in this chapter)</h3>
+<p>The difference is whether you <b>can put a probability on the outcome</b>.</p>
+<div class="grid2">
+<div class="box"><h4>Risk</h4><ul>
+<li>The chance of the outcome is <b>known in advance</b>, so you can predict it</li>
+<li>You know the possible outcomes and can estimate probabilities, even roughly</li>
+<li>So you can <b>measure and manage</b> it</li>
+<li>Slide examples: "milk price will drop 25% next month"; "30% chance of drought based on past data"</li></ul></div>
+<div class="box"><h4>Uncertainty</h4><ul>
+<li>The chance is <b>not known</b> (unpredictable)</li>
+<li>You don't know all the outcomes, or can't put reliable numbers on them</li>
+<li>Much harder to plan for</li>
+<li>Slide examples: "farmers may not know if there will be drought next season"; "a completely new pest appears and no one knows how it behaves"</li></ul></div>
+</div>
+<p>The three management tools on slide 7, explained:</p>
+<ul>
+<li><b>Insurance</b>: pay a small fee every year; if a loss happens (crop failure), the insurer pays you.</li>
+<li><b>Hedging</b> (futures contracts): agree a selling price <i>now</i> for crops you'll sell later, so a price drop can't hurt you.</li>
+<li><b>Diversification</b>: don't depend on one crop (see slide 17).</li>
+</ul>
+<p>Slide 6 ends: <b>with risk management, uncertainty can be reduced</b>.</p>
+<p class="ex"><b>How to decide in the exam:</b> ask "has this happened before, with data we can use?" If yes (normal weather, yield variation, price swings, livestock death rates), it's <b>risk</b>. If it's <b>new, sudden or unprecedented</b>, it's <b>uncertainty</b>.</p></div>
+
+<div class="sl"><h3><span class="s">S 9–10</span>Farming examples of each (likely MCQ source)</h3>
+<div class="grid2">
+<div class="box"><h4>Risk: known probabilities, often insurable</h4><ul>
+<li>Weather variation within normal patterns (rainfall ranges from history)</li>
+<li>Crop yield variation (from past seasons, soil, inputs)</li>
+<li>Market price swings (futures markets give expected ranges)</li>
+<li>Livestock death rates (historical statistics)</li>
+<li>Tools: crop insurance, futures, diversification</li></ul></div>
+<div class="box"><h4>Uncertainty: hard to measure</h4><ul>
+<li>Sudden policy changes (export bans, subsidy removed)</li>
+<li>New diseases or pests never seen before</li>
+<li>Climate extremes outside historical patterns</li>
+<li>Technology disruptions that change competition</li>
+<li>Global shocks: pandemics, wars hitting supply chains</li>
+<li>Needs flexibility and adaptability</li></ul></div>
+</div>
+<p>Notice "weather" appears on both sides. <b>Normal</b> weather variation is risk. <b>Unprecedented</b> extremes are uncertainty. The deciding word is whether it fits historical patterns.</p></div>
+
+<div class="sl"><h3><span class="s">S 11–12</span>Risk in agriculture</h3>
+<p>Risk is part of every daily farm decision, so understanding it helps you make better day-to-day choices. Example on the slide: drought can cause crop failure, and <b>irrigation reduces drought risk</b>. Slide 12 is a picture ("farming is a risky business").</p></div>
+
+<div class="sl"><h3><span class="s">S 13</span>The farmer's fundamental problem</h3>
+<p>At the start of the season the farmer decides <b>what to plant, how much, and when</b> (that's enterprise selection from Ch 9). Each decision could lead to many possible results, but <b>only one will actually happen</b>, and the farmer doesn't know which one when deciding. They commit money now and find out months later.</p></div>
+
+<div class="sl"><h3><span class="s">S 14–16</span>Why farming is risky: three things the farmer can't control</h3>
+<ul>
+<li><b>Weather</b>: will rainfall be good or bad this season?</li>
+<li><b>Pests and disease</b>: will the crop be infected?</li>
+<li><b>Prices</b>: what price will the produce get when sold?</li>
+</ul>
+<p>These are outside the farmer's control, but farmers develop ways to cope. That is <b>risk management</b>.</p>
+<p><b>Slide 15</b> (Ghana): farmers use mobile phones to check prices in different markets before selling, so they get better prices. Information reduces price risk.</p>
+<p><b>Slide 16</b>: farmers don't choose their price. <b>The market sets the price</b>, and the farmer usually doesn't know it until they go to sell. (In economics this makes farmers "price takers".)</p></div>
+
+<div class="sl"><h3><span class="s">S 17</span>Diversification</h3>
+<p>If you grow only one crop (say corn) and it fails, you lose everything. If you grow several, one failure hurts less. Diversifying <b>reduces</b> the risk of a big loss. This is the "don't put all your eggs in one basket" rule, and the slides' main example of a risk-management method.</p></div>
+
+<div class="sl"><h3><span class="s">LLO 10.4</span>The 5 sources of farm risk (not written on the slides)</h3>
+<p>The objectives mention "5 main sources", but no slide lists them. The usual textbook five, matched to the slide examples:</p>
+<ul>
+<li><b>Production risk</b>: weather, pests, disease, yield (S 9, 14)</li>
+<li><b>Marketing (price) risk</b>: prices unknown until sale (S 16)</li>
+<li><b>Financial risk</b>: borrowing money, interest rates, not being able to repay loans</li>
+<li><b>Legal / institutional risk</b>: government policy changes, export bans (S 10)</li>
+<li><b>Human / personal risk</b>: illness, injury or death of the farmer or workers</li>
+</ul></div>
+
+<div class="trap"><b>Chapter 10 traps:</b> "known probability / past data" = risk; "new / unprecedented" = uncertainty. "Doesn't want to lose anything" = averse, not neutral. Neutral = indifferent.</div>
+</section>
+
+<!-- ============ CH 11 ============ -->
+<section id="c11">
+<h2><span class="chapnum">Chapter 11 · 31 slides · about 60 min</span>Agricultural Technology</h2>
+<p class="lead">The longest chapter, but a lot of it is examples. The structure is: <b>what agri-tech is and its benefits → machinery history → GPS and precision farming → biotechnology (genes, GMOs, hybrids, hormones) → future animals → modern growing systems (aquaculture, hydroponics, aeroponics, aquaponics)</b>. Learn the definitions and one example for each.</p>
+
+<div class="sl"><h3><span class="s">S 3</span>Where technology fits: input sector vs output sector</h3>
+<p>Agricultural technologies are <b>applied science</b> (agri-science). Once developed, they're sold by agribusinesses in one of two sectors:</p>
+<ul>
+<li><b>Input sector</b>: technology that <b>improves production</b> on the farm (tractors, improved seeds, drip irrigation, fertilizer).</li>
+<li><b>Output sector</b>: technology that improves <b>processing, transporting and distributing</b> after harvest (packing machines, refrigerated trucks, sorting machines).</li>
+</ul>
+<p>The slide has blanks you fill in: production → <b>INPUT</b>; processing and distribution → <b>OUTPUT</b>. A likely exam question.</p></div>
+
+<div class="sl"><h3><span class="s">S 4–5</span>Impact and the 4 benefits</h3>
+<p>Agri-tech has grown fast and created many options for producing food, feed (for animals) and fiber (cotton, wool). It cuts the time we spend producing food and makes life easier.</p>
+<p>The <b>4 benefits</b> to remember:</p>
+<ol><li><b>Increases productivity</b> of farms and businesses (more output per input)</li>
+<li><b>Makes work easier</b>: less hard, repetitive labour</li>
+<li><b>Improves quality and uniformity</b> of products (every tomato the same size and colour)</li>
+<li><b>Reduces costs to consumers</b> (cheaper food)</li></ol></div>
+
+<div class="sl"><h3><span class="s">S 6–8</span>Machinery timeline</h3>
+<p>Labour-hours needed to grow 100 bushels of corn:</p>
+<div class="tbl"><table>
+<tr><th>Year</th><th>Labour-hours</th><th>Technology</th></tr>
+<tr><td>1850</td><td class="n">75–90</td><td>Walking plow, hand planting</td></tr>
+<tr><td>1890</td><td class="n">35–40</td><td>Gang plow, 2-row planter (horse-drawn)</td></tr>
+<tr><td>1945</td><td class="n">10–14</td><td>Tractor, 4-row planter, 2-row picker</td></tr>
+<tr><td>1987</td><td class="n">2¾</td><td>Tractor, big disks, self-propelled combine, trucks</td></tr>
+</table></div>
+<p>The point: <b>machines cut labour dramatically</b> (from about 80 hours to under 3). That is benefit #1 and #2 in action. Notice the land needed also shrank (2½ acres → 1⅛ acres), because yields went up. Slides 7–8 are pictures; the <b>combine harvester</b> is the 1987 machine.</p></div>
+
+<div class="sl"><h3><span class="s">S 9–10</span>Future of farming and drones (pictures)</h3>
+<p>Pictures of modern tech and drones (from an ICBA training session). Drones are used to scan fields and spray. Skim.</p></div>
+
+<div class="sl"><h3><span class="s">S 11</span>GPS</h3>
+<ul>
+<li>Originally designed for <b>US military defense</b>.</li>
+<li>Started with <b>24 satellites</b>, now <b>31</b>. They circle the earth every 12 hours, about 10,900 miles up.</li>
+<li>Free for anyone with a GPS receiver.</li>
+<li>Comparison on the slide: tractors replaced horses as the energy source; <b>GPS replaced human eyes and guesswork</b> in steering tractors, locating fields and levelling land.</li>
+</ul></div>
+
+<div class="sl"><h3><span class="s">S 12</span>Precision farming</h3>
+<p>GPS field mapping led to <b>precision agriculture (PA)</b>, also called <b>satellite farming</b> or <b>site-specific crop management (SSCM)</b>. The idea: a field is not the same everywhere. One corner may be dry, another may have more weeds. Precision farming <b>observes, measures and responds to that variation</b> inside the field, instead of treating the whole field the same.</p>
+<p>Example: instead of spraying fertilizer evenly on 100 ha, the GPS map shows which spots need it, and the machine applies more there and less elsewhere.</p>
+<p><b>Benefits:</b> more efficient production, better quality, chemicals used more effectively (less waste), saves energy, protects soil and groundwater, lower costs, higher yields. Summary on the slide: "Farming by GPS saves money and the environment."</p></div>
+
+<div class="sl"><h3><span class="s">S 13–14</span>Biotechnology basics</h3>
+<p><b>Biotechnology</b> = using living systems and organisms to develop useful products (UN definition). From Greek <i>bios</i> (life) + <i>technikos</i> (human skill).</p>
+<p>How traits pass on: a <b>trait</b> is a genetically determined characteristic (size, colour, disease resistance). Traits pass from parents to offspring through <b>genes</b>. Scientists have learned to find and work with the genes responsible for desired traits.</p>
+<p>From big to small:</p>
+<ul><li><b>Cell</b>: smallest unit of a living thing</li>
+<li><b>Chromosome</b>: part of the cell; holds protein and a DNA molecule</li>
+<li><b>DNA</b> (deoxyribonucleic acid): carries the unique genetic information</li>
+<li><b>Gene</b>: a section of DNA that encodes one piece of information; the basis of heredity</li></ul>
+<p class="pic">Slide 14 is a diagram of biotech's scope (skim).</p></div>
+
+<div class="sl"><h3><span class="s">S 15–16</span>Agricultural biotechnology: selection, GE, transgenic, hybrids</h3>
+<p>For about <b>10,000 years</b> farmers improved plants and animals by <b>selective breeding</b>: keeping and breeding the best ones. That's how wild plants became today's crops. Agricultural biotechnology is the modern set of scientific techniques to improve plants, animals and microorganisms. One use is improving nutrition to feed a growing population (for example, crops with more vitamins).</p>
+<div class="tbl"><table>
+<tr><th>Term</th><th>What it means</th><th>Example</th></tr>
+<tr><td><b>Genetic engineering</b></td><td>Moving genes from one organism into another in the lab</td><td>Golden rice</td></tr>
+<tr><td><b>Transgenic</b></td><td>Contains a gene inserted from an <b>unrelated</b> organism (another species)</td><td>Flavr Savr tomato, transgenic fish</td></tr>
+<tr><td><b>Hybrid</b></td><td>Offspring of <b>crossing</b> two different varieties or species by breeding or cross-pollination; gets half its traits from each parent. No lab gene insertion</td><td>Mule (horse × donkey), hybrid wheat (cross of two pure wheat lines)</td></tr>
+</table></div></div>
+
+<div class="sl"><h3><span class="s">S 17</span>Genetic engineering and GMOs</h3>
+<p>Genetic engineering <b>speeds up</b> selective breeding. Instead of waiting generations, scientists insert a specific gene into an organism's chromosome to give it a desired trait.</p>
+<ul><li><b>GMO</b> = genetically modified organism: improved with transferred DNA.</li>
+<li><b>Transgenic</b> = containing genes from another species.</li>
+<li><b>Golden rice</b>: engineered to contain <b>vitamin A</b>, to fight vitamin A deficiency in people who eat mostly rice.</li>
+<li>Pictures: "kiwi-orange" and square watermelons. (Square watermelons are actually grown in boxes, not engineered; they're just there as fun pictures.)</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 18</span>Flavr Savr tomato</h3>
+<ul><li>The <b>first commercially grown genetically engineered food</b> licensed for people to eat.</li>
+<li>A gene was added to <b>slow ripening</b>, so it wouldn't soften and rot as fast but kept its flavour and colour.</li>
+<li>Approved <b>1994</b>, off the market by <b>1997</b>, because the tomatoes were delicate (hard to transport) and reported as bland.</li>
+<li>Lesson: a technology can work in the lab and still fail as a business.</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 19–20</span>Production hormones</h3>
+<p><b>Hormones</b> are substances that regulate body functions. Scientists can make <b>synthetic hormones</b>. Given to animals in feed or by injection, they speed up growth or production.</p>
+<ul><li><b>BST (bovine somatotropin)</b>: growth hormone that increases <b>milk production in cows by 30–40%</b>.</li>
+<li><b>Fish growth hormones</b>: genetically engineered so fish grow <b>20–50% faster</b>. These are called <b>transgenic fish</b>.</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 21–22</span>Benefits of agricultural biotechnology</h3>
+<p>In the 20th century, more advanced breeding raised productivity and farm income through:</p>
+<ol><li><b>increased yield</b></li><li><b>disease and pest resistance</b></li><li><b>drought resistance</b></li><li><b>enhanced flavour</b></li></ol>
+<p class="pic">Slide 22 is a picture of impacts (skim).</p></div>
+
+<div class="sl"><h3><span class="s">S 23–24</span>Domestic animals of the future</h3>
+<p><b>Poultry</b>: the <b>feed conversion ratio</b> = pounds of feed ÷ pounds of meat produced. <b>Lower is better</b>, because less feed makes the same meat.</p>
+<div class="tbl"><table>
+<tr><th></th><th>1950</th><th>Today</th><th>Future</th></tr>
+<tr><td>Days to grow a 4-lb broiler</td><td class="n">84</td><td class="n">42</td><td class="n">25</td></tr>
+<tr><td>Feed conversion ratio</td><td class="n">3.25</td><td class="n">1.9</td><td>—</td></tr>
+</table></div>
+<p>The future improvement comes from better genetics, disease control, nutrition and environment control. <b>Dwarf breeder hens</b> eat less feed but their chicks are normal size, so they save feed.</p>
+<p><b>Sheep</b>: lamb weight at 5 months: 80 lb (1960) → 120 lb (today) → 170 lb expected by 2040.</p>
+<p><b>Catfish</b>: a hormone called <b>DHT (dihydrotestosterone)</b> is used to produce <b>all-male</b> catfish, because males grow faster, so farmers make more profit.</p></div>
+
+<div class="sl"><h3><span class="s">S 25–26</span>Electronic and mechanical technologies</h3>
+<ul><li><b>Robot milking system</b>: less manual labour, optimizes milk production (one robot can milk about 70 cows a day).</li>
+<li><b>Sodar</b> (sound detection and ranging): detects insect pests <b>early</b>, before a costly infestation.</li>
+<li><b>Computerized apple shipment</b> tracking: finds where fruit is getting damaged during shipping.</li>
+<li><b>High-tech microphone in stored grain</b>: hears when insects are most active, so fumigants are used when they'll work best.</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 27–31</span>Modern growing systems (don't mix these up)</h3>
+<div class="tbl"><table>
+<tr><th>System</th><th>How it works</th><th>Key word</th></tr>
+<tr><td><b>Aquaculture</b> ("aquafarming")</td><td>Farming aquatic organisms (fish, shrimp, oysters, seaweed, ornamental fish) <b>under controlled conditions</b>. Different from commercial fishing, which catches wild fish</td><td>Farmed, not caught</td></tr>
+<tr><td><b>Hydroponics</b></td><td>Plants grow <b>without soil</b>; nutrients delivered in <b>water</b></td><td>Water</td></tr>
+<tr><td><b>Aeroponics</b></td><td>Roots <b>hang in the air</b> and are sprayed with a nutrient <b>mist</b>. Nutrients are so available that roots grow fast; yields can be <b>over 10×</b> soil</td><td>Air + mist</td></tr>
+<tr><td><b>Aquaponics</b></td><td><b>Aquaculture + hydroponics</b> together: fish and plants in one system</td><td>Fish + plants</td></tr>
+</table></div>
+<p><b>The aquaponics cycle (slide 31), step by step:</b></p>
+<ol><li>Fish live in a tank and produce waste (ammonia), which is toxic if it builds up.</li>
+<li>Beneficial <b>bacteria</b> break it down: <b>ammonia → nitrites → nitrates</b>.</li>
+<li><b>Nitrates are natural fertilizer.</b></li>
+<li>Plants (tomatoes, lettuce, herbs) absorb the nitrates to grow, and in doing so <b>clean the water</b>. They act as a bio-filter.</li>
+<li>Clean water returns to the fish.</li></ol>
+<div class="formula">Fish → Waste → Microbes → Nutrients → Plants → Clean water → Fish</div></div>
+
+<div class="trap"><b>Chapter 11 traps:</b> input sector = production; output = processing and distribution. Transgenic (gene from another species) vs hybrid (bred cross). Feed conversion ratio: lower is better. Hydro = water, aero = air/mist, aquaponics = fish + plants.</div>
+</section>
+
+<!-- ============ CH 12 ============ -->
+<section id="c12">
+<h2><span class="chapnum">Chapter 12 · 21 slides · about 45 min</span>Types of Agribusiness Organizations</h2>
+<p class="lead">How can a business be legally set up, and what's good or bad about each type? Then: how big companies grow (integration, mergers), and two special forms (cooperatives and franchises). The key idea running through the chapter is <b>liability</b>: if the business owes money it can't pay, can creditors take the owner's personal things?</p>
+
+<div class="sl"><h3><span class="s">S 3–4</span>Goals and the list of types</h3>
+<p>Three major legal structures: <b>sole proprietorship, partnership, corporation</b>. Corporations come in types: <b>Subchapter C</b> (regular corporations) and <b>Subchapter T</b> (cooperatives). Plus <b>franchises</b>. (The "Subchapter" names come from the US tax code. Just know C = regular corporation, T = cooperative.)</p></div>
+
+<div class="sl"><h3><span class="s">S 5–7</span>The three structures defined</h3>
+<ul><li><b>Sole proprietorship</b>: owned, and usually managed, by <b>one person</b>. Example: a man who owns and runs his own date farm.</li>
+<li><b>Partnership</b>: <b>two or more</b> people make a <b>legal agreement</b> to co-own a business. Example: two brothers run a greenhouse together.</li>
+<li><b>Corporation</b>: a <b>legal entity</b> that can act on its own, with <b>liability separate from its owners</b>. The company itself owns things, signs contracts and owes debts, not the shareholders personally. Example from the slide: <b>Agthia</b>, a UAE food and beverage shareholding company.</li></ul>
+<p class="pic">Slides 6–7 are pictures.</p></div>
+
+<div class="sl"><h3><span class="s">First</span>Understand "liability"</h3>
+<p><b>Unlimited liability</b>: if the business can't pay its debts, the owner must pay from <b>personal assets</b> (house, car, savings). The owner and the business are legally the same.</p>
+<p><b>Limited liability</b>: the owner can lose only what they invested in the business. Their personal assets are <b>protected</b>.</p>
+<p>Example: a farm business owes the bank 2 million AED and goes bankrupt. If it's a sole proprietorship, the bank can take the owner's house. If it's a corporation, the shareholders lose their shares, but the bank can't take their houses.</p></div>
+
+<div class="sl"><h3><span class="s">S 8</span>Sole proprietorship: pros and cons</h3>
+<div class="grid2">
+<div class="box"><h4>Advantages</h4><ul><li>Simple to start (usually just a license)</li><li>Total management and control</li><li>Owner gets <b>all the profits</b></li><li>Taxed <b>only once</b>, on income</li><li>Pride of ownership; chance for personal advancement</li></ul></div>
+<div class="box"><h4>Disadvantages</h4><ul><li><b>Unlimited liability</b>: personal assets pay business debts</li><li>Limited money: hard to raise capital to start and grow</li><li>Management gaps: the owner may lack HR, leadership or PR skills</li><li><b>Limited life span</b>: the business ends with the owner</li><li>Owner bears <b>all the risk</b></li></ul></div>
+</div></div>
+
+<div class="sl"><h3><span class="s">S 9</span>Partnership: pros and cons</h3>
+<div class="grid2">
+<div class="box"><h4>Advantages</h4><ul><li><b>More money</b> (several owners contribute)</li><li>Shared management, pooled knowledge, partners' special skills</li><li>Legally simple to form</li><li>Can end whenever the partners agree</li><li>Bigger management base</li></ul></div>
+<div class="box"><h4>Disadvantages</h4><ul><li><b>Still unlimited liability</b></li><li>Profits must be <b>divided</b></li><li><b>Disagreements</b> between partners</li><li>Can be difficult to end</li><li>Size limited by the partners' resources</li><li>Divided management authority (who has the final say?)</li></ul></div>
+</div>
+<p>Slide 9 lists "may end anytime partners agree" as an advantage and "difficult to terminate" as a disadvantage. Both are on the slide: easy if everyone agrees, hard if they don't.</p></div>
+
+<div class="sl"><h3><span class="s">S 10</span>Corporation: pros and cons</h3>
+<div class="grid2">
+<div class="box"><h4>Advantages</h4><ul><li><b>More money for investment</b> (sell shares to many people)</li><li><b>Limited liability</b>: personal assets protected</li><li>Large enough to do big projects</li><li><b>Easy to change ownership</b> (just sell shares)</li><li>Easier to attract talented employees</li><li>Stable production level</li></ul></div>
+<div class="box"><h4>Disadvantages</h4><ul><li>High start-up cost, lots of paperwork, complicated to set up</li><li>Complex organization</li><li><b>Double taxation</b>: the company pays tax on profit, then shareholders pay tax again on dividends</li><li>Hard to close down</li><li>Possible conflict with the board of directors</li><li>Owners have <b>limited control</b></li></ul></div>
+</div>
+<div class="tbl"><table>
+<tr><th></th><th>Sole prop.</th><th>Partnership</th><th>Corporation</th></tr>
+<tr><td>Owners</td><td>1</td><td>2 or more</td><td>Shareholders</td></tr>
+<tr><td>Liability</td><td>Unlimited</td><td>Unlimited</td><td><b>Limited</b></td></tr>
+<tr><td>Tax</td><td>Once</td><td>Once (on partners' income)</td><td><b>Twice</b></td></tr>
+<tr><td>Money available</td><td>Least</td><td>More</td><td>Most</td></tr>
+<tr><td>Owner's control</td><td>Total</td><td>Shared</td><td>Limited</td></tr>
+</table></div></div>
+
+<div class="sl"><h3><span class="s">S 11</span>How a corporation is organized</h3>
+<p>Top to bottom: <b>Stockholders</b> (owners) elect the <b>Board of Directors</b>, which appoints the <b>President/CEO</b>. Under the CEO are the secretary, treasurer, and VPs (manufacturing, operations, marketing, distribution). Each VP has managers under them, for example VP Marketing → advertising manager and sales manager. This shows why owners have "limited control": they're several layers away from daily decisions.</p></div>
+
+<div class="sl"><h3><span class="s">S 12–14</span>Integration: how companies grow</h3>
+<p>Corporate-level strategies aim to improve competitive advantage and profit. Two integration strategies:</p>
+<div class="grid2">
+<div class="box"><h4>Horizontal integration</h4><p>Merge with or take over a firm at the <b>same stage</b> of production. A dairy company buys another dairy company. You get bigger in the same business, with more market share and fewer competitors.</p></div>
+<div class="box"><h4>Vertical integration</h4><p>Expand into a different stage of the chain.<br><b>Backward</b> = toward your <b>inputs</b> (a chicken processor buys a feed mill or hatchery).<br><b>Forward</b> = toward the <b>customer</b> (a farm opens its own shops or distribution).</p></div>
+</div>
+<p>Slide 13's picture is a meat company (Nipponham) that controls every stage: <b>production → processing → distribution → sales → retailers and restaurants</b>. That's vertical integration.</p>
+<div class="formula">Inputs ← BACKWARD ← [ your company ] → FORWARD → Customer</div></div>
+
+<div class="sl"><h3><span class="s">S 15</span>Merger vs acquisition</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Merger</th><th>Acquisition</th></tr>
+<tr><td>What happens</td><td>Two or more companies <b>combine into a new entity</b></td><td>One company <b>buys</b> another and absorbs it</td></tr>
+<tr><td>Control</td><td><b>Shared</b> by both</td><td>The buyer takes <b>complete</b> control</td></tr>
+<tr><td>Purpose</td><td>Mutual benefit: cut costs, expand markets</td><td>Gain a competitive edge, enter new markets</td></tr>
+<tr><td>Outcome</td><td>The original companies dissolve</td><td>The acquired company stops existing separately</td></tr>
+</table></div>
+<p>Example on the slide: the mergers of the big seed and chemical companies (Bayer–Monsanto, Dow–DuPont).</p>
+<p class="pic">Slide 16: top 10 food corporations (picture, skim).</p></div>
+
+<div class="sl"><h3><span class="s">S 17–18</span>Cooperatives</h3>
+<p>A <b>cooperative</b> provides goods and services to its <b>members</b> at cost, or as close to cost as possible. It's <b>not formed to make profit</b>. It exists to serve the people who own shares in it, who are its members and also its customers.</p>
+<p>In an <b>agricultural cooperative</b> (farmers' co-op), farmers <b>pool their resources</b>. Why? One small farmer has no bargaining power. 3,000 farmers together can buy cheaper inputs, get better prices, and afford expensive services like marketing that none could pay for alone.</p>
+<p><b>Blue Diamond Growers</b> (slide 18): a California almond cooperative started in <b>1910 by 230 farmers</b> to cut input prices and gain market power. It now serves 3,500 growers and made almonds California's largest food export.</p></div>
+
+<div class="sl"><h3><span class="s">S 19</span>The 3 kinds of cooperatives</h3>
+<div class="tbl"><table>
+<tr><th>Type</th><th>What it does</th><th>Recognize it by</th></tr>
+<tr><td><b>Supply</b> (purchasing)</td><td>Buys inputs (feed, seed, fertilizer, fuel) in bulk and resells to members cheaper</td><td>Buying <i>inputs</i> together</td></tr>
+<tr><td><b>Marketing</b></td><td>Helps members <b>sell</b> their products at the highest price</td><td>Selling <i>outputs</i> together</td></tr>
+<tr><td><b>Service</b></td><td>Provides a service members couldn't afford alone (e.g. shared equipment, storage, advice)</td><td>A shared <i>service</i></td></tr>
+</table></div>
+<p>UAE examples: Al Ain Cooperative and Emirates Cooperative Society. These are <b>consumer</b> co-ops (supermarkets owned by members).</p></div>
+
+<div class="sl"><h3><span class="s">S 20–21</span>Franchises</h3>
+<p>A <b>franchisor</b> has a successful product or system. A <b>franchisee</b> signs a contract to run a business using the franchisor's <b>name, product and guidance</b>. The franchisee buys a <b>proven system</b>. The franchisor pre-packages the business planning: management training, advertising, selling and daily operations.</p>
+<p><b>McDonald's</b> (slide 21): over <b>90%</b> of restaurants are owned by independent franchisees. Opening one costs a total of $1–2.2 million, with $750,000 in liquid capital (cash or easily turned into cash). The <b>franchise fee</b> is <b>$45,000</b>: what the franchisee pays for the right to enter the business. Other UAE examples: KFC.</p>
+<p>Who's who: <b>franchisOR</b> = the Owner of the brand. <b>franchisEE</b> = the one who pays to use it.</p></div>
+
+<div class="trap"><b>Chapter 12 traps:</b> sole proprietorships and partnerships both have unlimited liability; only corporations are limited. Double taxation = corporations. Co-ops are not for profit. Backward = toward inputs, forward = toward customers. Horizontal = same stage.</div>
+</section>
+
+<!-- ============ CH 13 ============ -->
+<section id="c13">
+<h2><span class="chapnum">Chapter 13 · 15 slides · about 35 min</span>Managing Human Resources</h2>
+<p class="lead">A business is only as good as its people. This chapter covers <b>what HR does</b> (find, hire, train and keep people), <b>how a job is defined</b> before hiring, and <b>why people work hard</b>: the three motivation theories. Those theories are the most testable part.</p>
+
+<div class="sl"><h3><span class="s">S 3</span>HR management and its 3 objectives</h3>
+<p><b>Human resources management</b> = <b>attracting, developing and retaining</b> enough qualified employees to do the organization's work. Attract = get good people to apply. Develop = train them. Retain = keep them from leaving.</p>
+<p>The <b>3 objectives</b> of HR:</p>
+<ol><li><b>Provide</b> qualified, well-trained employees</li>
+<li><b>Maximize</b> employee effectiveness</li>
+<li><b>Satisfy</b> employees' needs: money and benefits, chances to advance, job satisfaction</li></ol>
+<p>Memory trick: provide → use well → keep happy.</p></div>
+
+<div class="sl"><h3><span class="s">S 4</span>The 6 HR responsibilities, in order</h3>
+<p>These follow the hiring process from start to finish:</p>
+<ol><li><b>Determine job requirements</b>: job analysis (what does this job need?)</li>
+<li><b>Determine the cost of workers</b>: salary plus benefits (insurance, housing, vacation pay, education support)</li>
+<li><b>Recruitment</b>: attract a pool of applicants</li>
+<li><b>Selection</b>: receive applications, review CVs, interview, choose</li>
+<li><b>Orientation</b>: give the new employee information about the job and company</li>
+<li><b>Training</b>: explain and demonstrate the job (on-the-job training)</li></ol>
+<p class="ex"><b>Recruitment vs selection:</b> recruitment = getting people to apply. Selection = choosing among them. Orientation = introducing; training = teaching the actual work.</p></div>
+
+<div class="sl"><h3><span class="s">S 5–6</span>Job analysis, job description, job specification</h3>
+<p><b>Job analysis</b> is the <b>process</b> of gathering information about a job: its duties, and what kind of person (skills, experience) should be hired. It produces two documents:</p>
+<div class="grid2">
+<div class="box"><h4>Job description: about the JOB</h4><p>Identifies the job, gives a short summary, and lists its responsibilities and duties.<br><i>"Farm supervisor: oversees 10 workers, schedules irrigation, reports yields weekly."</i></p></div>
+<div class="box"><h4>Job specification: about the PERSON</h4><p>The human qualifications needed: behaviour, skills, experience.<br><i>"Requires a diploma in agriculture, 3 years' experience, can drive a tractor."</i></p></div>
+</div>
+<p>Slide 5 lists <b>sensory demands</b> a job might have (reading, observing, inspecting, operating equipment, troubleshooting). These are things a job analysis would record. Skim.</p></div>
+
+<div class="sl"><h3><span class="s">S 7</span>What managers need to work with employees</h3>
+<p>Adaptability and flexibility (being open); a good attitude; emotional and social maturity; self-control; knowing how to deal with others; self-motivation; enthusiasm; striving to achieve. No trick here. Read it once.</p></div>
+
+<div class="sl"><h3><span class="s">S 8–10</span>Motivation: why some employees work harder</h3>
+<p>The difference between a good and a poor employee is often <b>motivation</b> (slides 8–9 use a Google video as an example of keeping staff motivated). <b>Motivation theories</b> explain what drives people by identifying their needs and desires. There are three you must know:</p>
+<ul><li><b>Maslow's Hierarchy of Needs</b></li><li><b>Adams' Equity Theory</b></li><li><b>Herzberg's Motivating Factors</b> (two-factor theory)</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 11</span>Maslow's Hierarchy of Needs</h3>
+<p>People satisfy needs <b>in order</b>, from the bottom up. You're motivated by the lowest unmet need. Once it's met, you move to the next level.</p>
+<div class="tbl"><table>
+<tr><th>Level (bottom → top)</th><th>Desire for</th><th>At work this looks like</th></tr>
+<tr><td>1. Physiological</td><td>Food, shelter, clothing</td><td>A salary that covers basic living</td></tr>
+<tr><td>2. Security (safety)</td><td>Job security</td><td>A stable contract, not fearing being fired</td></tr>
+<tr><td>3. Social</td><td>Belonging and acceptance</td><td>Friendly team, fitting in</td></tr>
+<tr><td>4. Self-esteem</td><td>Status and position</td><td>Promotion, a title, respect</td></tr>
+<tr><td>5. Self-actualization</td><td>A fulfilling life; reaching your full potential</td><td>Meaningful, challenging work you're proud of</td></tr>
+</table></div>
+<p>Example: a worker who can't afford rent won't care about a "manager" title yet. Their lower need (physiological) comes first.</p></div>
+
+<div class="sl"><h3><span class="s">S 12</span>Adams' Equity Theory</h3>
+<p>People <b>compare</b> themselves with those around them. They look at what they <b>put in</b> (effort, hours, skill) and what they <b>get out</b> (pay, recognition), then compare that with coworkers. If it feels <b>fair</b>, they're motivated. If a coworker does the same work for more pay, motivation drops.</p>
+<p class="ex"><b>Exam signal:</b> any question that mentions <b>comparing with others</b> or <b>fairness</b> → Adams.</p></div>
+
+<div class="sl"><h3><span class="s">S 13</span>Herzberg's two factors</h3>
+<p>Herzberg split workplace factors into two groups that work differently:</p>
+<div class="grid2">
+<div class="box"><h4>Hygiene factors (dissatisfiers)</h4><p>Job security, health insurance and other fringe benefits, working conditions, <b>good pay</b>, company policies.</p><p>If they're <b>missing</b>, people are unhappy. If they're <b>present</b>, people are just "not unhappy". They don't feel extra motivated. Like medical hygiene, they <b>prevent</b> problems but don't cure anything.</p></div>
+<div class="box"><h4>Motivators (satisfiers)</h4><p><b>Challenging work</b>, <b>recognition</b> for achievement, <b>responsibility</b>.</p><p>If they're <b>present</b>, they raise satisfaction and truly motivate. If they're missing, people aren't unhappy, just not motivated.</p></div>
+</div>
+<p>Think of it like this: a broken air conditioner (hygiene) makes everyone complain, but a working one doesn't make anyone work harder. Being recognized for great work (motivator) does.</p>
+<p class="ex"><b>Big trap:</b> <b>pay is a hygiene factor</b> in Herzberg, not a motivator.</p></div>
+
+<div class="sl"><h3><span class="s">S 14</span>The 4 combinations</h3>
+<div class="tbl"><table>
+<tr><th></th><th>High motivation</th><th>Low motivation</th></tr>
+<tr><th>High hygiene</th><td><b>Ideal</b>: motivated, few complaints</td><td>Few complaints, but the job is <b>"just a paycheck"</b></td></tr>
+<tr><th>Low hygiene</th><td>Exciting, challenging job, but <b>many complaints</b> about pay and conditions</td><td><b>Worst</b>: unmotivated and complaining</td></tr>
+</table></div></div>
+
+<div class="sl"><h3><span class="s">S 15</span>Motivation in practice</h3>
+<p>General ways workplaces motivate people: increased pay, rewards, recognition, goals, pep talks (encouragement), team approaches, a positive work environment.</p></div>
+
+<div class="trap"><b>Chapter 13 traps:</b> description = job, specification = person. Recruitment (attract) comes before selection (choose). Hierarchy or levels = Maslow; comparing or fairness = Adams; hygiene vs motivator = Herzberg. Pay = hygiene.</div>
+</section>
+
+<!-- ============ CH 14 ============ -->
+<section id="c14">
+<h2><span class="chapnum">Chapter 14 · 20 slides · about 60 min</span>Agribusiness Accounting and Finance</h2>
+<p class="lead">This is the chapter the calculation questions come from, so take it slowly. It covers <b>why records matter</b>, <b>bookkeeping vs accounting</b>, the <b>accounting equation</b>, what a <b>finance manager</b> does, and the two statements you'll build in the exam: the <b>income statement</b> and the <b>balance sheet</b>.</p>
+
+<div class="sl"><h3><span class="s">S 2–5</span>Goals and what accounting is</h3>
+<p>Goals: the finance manager's role, bookkeeping vs accounting, the accounting cycle, and the financial statements (income statement, balance sheet, cash flow, owner's equity). Textbook pages 203–227. Slides 3–5 are introduction pictures.</p></div>
+
+<div class="sl"><h3><span class="s">S 6</span>Accounting in agribusiness, and why keep records</h3>
+<p><b>Accounting</b> = measuring and recording <b>all</b> the farm's resources and transactions in a systematic way. Budgeting, financial planning and good records are part of planning, and good records save time and money.</p>
+<p>Businesses need records to:</p>
+<ul><li>know their <b>cash balance</b></li><li>know <b>who owes them</b> money, and track debts</li><li>file transactions correctly and on time</li><li>know their <b>financial position</b></li><li>make financial decisions</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 7</span>Bookkeeping vs accounting</h3>
+<div class="grid2">
+<div class="box"><h4>Bookkeeping = recording</h4><ul><li>The <b>actual recording</b> of transactions, by hand or computer</li><li>Sorts paperwork into categories: sales documents, purchase receipts, shipping documents</li><li>Written in record books called <b>journals</b></li><li>The <b>basis for accounting</b></li></ul></div>
+<div class="box"><h4>Accounting = using the records</h4><ul><li>"More than bookkeeping"</li><li>Prepares, reviews and reports</li><li>Categorizes and summarizes data and <b>reports results to owners or managers</b></li><li><b>Suggests strategies</b> to improve finances</li><li>The <b>basis for financial statements</b></li></ul></div>
+</div>
+<p>Simple test: <i>writing it down</i> = bookkeeping. <i>Analysing it and advising</i> = accounting.</p></div>
+
+<div class="sl"><h3><span class="s">S 8</span>The maize farm example (read this one carefully)</h3>
+<p>The table shows the same transactions twice: what the bookkeeper writes, and what the accountant does with it.</p>
+<div class="tbl"><table>
+<tr><th>Area</th><th>Bookkeeping records</th><th>Accounting uses it as</th></tr>
+<tr><td>Inputs</td><td>Seeds $10,000, fertilizer $15,000</td><td>Production cost $25,000</td></tr>
+<tr><td>Labour and fuel</td><td>Labour $12,000, fuel $5,000</td><td>Operating costs $17,000</td></tr>
+<tr><td>Equipment</td><td>Paid $40,000</td><td><b>Asset</b>, depreciated over time (not a cost this year all at once)</td></tr>
+<tr><td>Maize sold</td><td>15,000 kg × $4</td><td>Sales revenue $60,000</td></tr>
+<tr><td>Collections</td><td>$45,000 cash received</td><td><b>Accounts receivable $15,000</b> (customers still owe it)</td></tr>
+<tr><td>Profit</td><td>Entered in ledgers</td><td>60,000 − 25,000 − 17,000 = <b>$18,000</b></td></tr>
+<tr><td>Performance</td><td>Records kept</td><td>Profit margin = 18,000 ÷ 60,000 = <b>30%</b></td></tr>
+</table></div>
+<p>Three lessons hidden here:</p>
+<ol><li><b>Equipment is not subtracted in full as a cost.</b> It's an asset whose cost is spread over years (depreciation).</li>
+<li><b>Revenue is counted when sold, even if not all cash has arrived.</b> Sales were $60,000 though only $45,000 was collected. The $15,000 still owed is <b>accounts receivable</b>.</li>
+<li><b>Profit margin</b> = profit ÷ revenue, as a percentage.</li></ol></div>
+
+<div class="sl"><h3><span class="s">S 9</span>Journal and ledger</h3>
+<p>Transactions are written first as <b>journal entries</b> (in date order). Later they're transferred to the <b>general ledger</b>, where each account (cash, equipment, loans) has its own page, drawn as a <b>T-account</b>. The book holding these accounts is the ledger, ledger book or general ledger.</p>
+<div class="formula">Transaction → Journal (by date) → General ledger (by account)</div></div>
+
+<div class="sl"><h3><span class="s">S 10</span>Debits and credits</h3>
+<p>Every transaction has two sides: a <b>debit</b> (left column) and a <b>credit</b> (right column), always equal. For your level, think: the debit is <b>what you got</b>, the credit is <b>where it came from</b>.</p>
+<div class="tbl"><table>
+<tr><th>Transaction</th><th>Debit (got)</th><th>Credit (came from)</th></tr>
+<tr><td>1. Owners put in $10,000 cash</td><td>Cash 10,000</td><td>Paid-in capital 10,000</td></tr>
+<tr><td>2. Bought equipment with cash</td><td>Equipment 2,000</td><td>Cash 2,000</td></tr>
+<tr><td>3. Bought furniture: $1,000 cash, $4,000 on credit</td><td>Furniture 5,000</td><td>Cash 1,000 + Accounts payable 4,000</td></tr>
+<tr><td>4. Paid off part of what we owe</td><td>Accounts payable 3,000</td><td>Cash 3,000</td></tr>
+</table></div>
+<p>Look at #2: buying equipment for cash only swaps one asset (cash) for another (equipment). Remember this for slide 19.</p></div>
+
+<div class="sl"><h3><span class="s">S 11–12</span>The accounting equation</h3>
+<div class="formula" style="font-size:1.05rem"><b>Assets = Liabilities + Owner's Equity</b></div>
+<ul><li><b>Assets</b>: resources the business <b>owns</b> that will benefit future operations (cash, land, machinery, inventory, money customers owe you)</li>
+<li><b>Liabilities</b>: amounts the business <b>owes</b> (loans, unpaid bills, unpaid wages)</li>
+<li><b>Owner's equity</b>: the money the owner has invested in the firm, meaning what the business is worth to the owner</li></ul>
+<p>Think of it this way: everything the business owns was paid for either with <b>borrowed money</b> (liabilities) or the <b>owner's money</b> (equity). So the two sides always balance, like the scale on slide 12. Any transaction that changes one side changes the other by the same amount.</p>
+<p>Rearranged: <b>Equity = Assets − Liabilities</b>. That's how you find "financial status" in sample Q1.</p></div>
+
+<div class="sl"><h3><span class="s">S 13</span>Role of the finance manager</h3>
+<p>Three jobs: <b>financial analysis</b>, <b>investment decisions</b>, <b>financing decisions</b>.</p>
+<div class="grid2">
+<div class="box"><h4>Investment decision</h4><p><b>Where</b> to put the money to create the most value. <i>"Should we build a new greenhouse or buy more cows?"</i></p></div>
+<div class="box"><h4>Financing decision</h4><p><b>How to pay</b> for investments and expenses. <i>"Bank loan, or the owner's own money?"</i></p></div>
+</div>
+<p>The top finance person is the <b>CFO</b> (Chief Financial Officer, head of finance). They report to the CEO or COO and often sit on the board of directors.</p></div>
+
+<div class="sl"><h3><span class="s">S 14–15</span>The income statement</h3>
+<p>Shows the business's <b>profitability over a period</b> (usually a year). Its <b>4 components</b>:</p>
+<ol><li><b>Revenue</b>: all incoming money. Product sales, services, <b>interest and dividend income</b>.</li>
+<li><b>Expenses</b>: all outgoing money. Operating costs, <b>interest paid</b>, <b>depreciation</b>.</li>
+<li><b>Taxes</b>: revenue − expenses is the taxable income (or loss); tax is charged on it.</li>
+<li><b>Other</b>: gains or losses from unusual events (e.g. selling land, a fire).</li></ol>
+<p><b>Depreciation</b> = writing off an asset's value over its useful life, treated as an expense. A 5M AED machine lasting 10 years loses 500,000 AED of value a year, so 500,000 is an expense each year. No cash leaves for it; it reflects the machine wearing out.</p>
+<p>Slide 15 example: income 94,600 − expenses 60,366 (salaries, phone, utilities, insurance, fuel, interest, tax…) = <b>net profit 30,820</b>. Notice tax is just listed among the expenses there.</p></div>
+
+<div class="sl"><h3><span class="s">S 16</span>The balance sheet</h3>
+<p>A snapshot of the business on <b>one day</b> (usually the last day of the year): assets on one side, liabilities and equity on the other. Its shape is the accounting equation.</p>
+<div class="grid2">
+<div class="box"><h4>Income statement</h4><p>A <b>video</b> of the year: did we make a profit?<br>Revenue − Expenses − Tax = Net income</p></div>
+<div class="box"><h4>Balance sheet</h4><p>A <b>photo</b> on one day: what do we own and owe?<br>Assets − Liabilities = Equity (net worth)</p></div>
+</div></div>
+
+<div class="sl"><h3><span class="s">S 17–18</span>Glossary (MCQ material)</h3>
+<div class="tbl"><table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>Assets</td><td>What the business owns: land, buildings, machinery, livestock, crops, debtors, cash</td></tr>
+<tr><td>Balance sheet</td><td>Financial structure on one date; assets − liabilities = owner's investment (net worth)</td></tr>
+<tr><td>Capital</td><td>Funds needed to run the business. <b>Working capital</b> = runs the production cycle (seeds, wages). <b>Fixed capital</b> = land, buildings, machinery, breeding livestock</td></tr>
+<tr><td>Cash flow</td><td>Cash in and out over a period → surplus or deficit each month, quarter or year</td></tr>
+<tr><td><b>Creditors</b></td><td>People <b>you owe</b> (suppliers you must pay soon)</td></tr>
+<tr><td><b>Debtors</b></td><td>People who <b>owe you</b> money</td></tr>
+<tr><td>Depreciation</td><td>Spreading an asset's net cost over its life; a non-cash expense, so profit ≠ cash</td></tr>
+<tr><td>Enterprise</td><td>One farm activity (feed barley, dairy herd)</td></tr>
+<tr><td>Fixed costs</td><td>Costs not tied directly to one enterprise (rent, manager's salary)</td></tr>
+<tr><td><b>Gross margin</b></td><td>Gross output − variable costs of one enterprise. Not a profit figure</td></tr>
+<tr><td><b>Net margin</b></td><td>Gross margin − fixed costs</td></tr>
+<tr><td>Gross output</td><td>Full value of everything produced, including subsidies</td></tr>
+<tr><td>Liabilities</td><td>Debts shown on the balance sheet</td></tr>
+</table></div>
+<p>Memory trick: a <b>debtor</b> is in <b>debt</b> to you. A <b>creditor</b> gave you <b>credit</b>, so you owe them.</p></div>
+
+<div class="sl"><h3><span class="s">S 19–20</span>Practice question 14.1</h3>
+<p>"A company buys an asset for 100,000 AED cash. What happens in the accounting equation?" The slide's answer is <b>B: assets +100,000 and owner's equity +100,000</b>.</p>
+<div class="warn"><b>Confirm this one with the instructor.</b> The slide's answer is <b>B</b>. Compare it with slide 10, example #2, where buying equipment with cash is recorded as cash going down and equipment going up. If a question like this comes up in a different form, it's worth asking the instructor which way they want it answered.</div></div>
+
+<div class="trap"><b>Chapter 14 traps:</b> bookkeeping records, accounting reports and advises. Journal comes before ledger. Debtors owe you; creditors you owe. Depreciation is an expense but not cash. Investment = where to spend; financing = how to pay. Income statement = over a year; balance sheet = one day.</div>
+</section>
+
+<!-- ============ CH 15 ============ -->
+<section id="c15">
+<h2><span class="chapnum">Chapter 15 · 23 slides · about 45 min</span>Principles of Agri-marketing</h2>
+<p class="lead">Growing a crop is only half the job. You have to get it to people who'll pay a good price. This chapter covers <b>what agri-marketing is</b>, <b>selling vs marketing</b>, <b>how to choose and reach customers</b> (target market, STP, the 4 Ps), <b>how food moves from farm to consumer</b> (channels), and <b>the kinds of markets</b>, including commodity markets.</p>
+
+<div class="sl"><h3><span class="s">S 2–3</span>Goals</h3>
+<p>Explain agri-marketing and selling vs marketing; target market and segmentation; the 4 Ps; supermarket psychology and contract farming; commodity markets.</p></div>
+
+<div class="sl"><h3><span class="s">S 4</span>What agricultural marketing includes</h3>
+<p>Far more than selling. It covers every step between the farm and the buyer: buying, <b>assembling</b> (collecting from many farms), storing, packing, communicating, advertising, financing, transporting, <b>grading</b> and <b>sorting</b> (by quality and size), processing, selling, insurance, standardizing, regulating, and gathering market information.</p></div>
+
+<div class="sl"><h3><span class="s">S 5–6</span>Selling vs marketing (key distinction)</h3>
+<p>Marketing is <b>a process that starts by analysing the market to see what's needed, before production begins</b>. It's one of the <b>4 major areas</b> where farmers make critical decisions: <b>production, capital, labour, marketing</b>.</p>
+<div class="grid2">
+<div class="box"><h4>Selling</h4><p>Take the product to market and <b>accept whatever price the market offers</b>.<br><i>Grow tomatoes, drive to the market, take today's price.</i></p></div>
+<div class="box"><h4>Marketing</h4><p>Supply products <b>with knowledge of the market</b> to get the best price, revenue and profit. <b>Know the demand before you produce.</b><br><i>Find out hotels want cherry tomatoes in winter, grow those, and agree on a price.</i></p></div>
+</div>
+<p>Slide quote to remember: "<b>Selling is marketing, but marketing is more than selling.</b>" Selling is one step inside marketing. Both connect to supply and demand.</p></div>
+
+<div class="sl"><h3><span class="s">S 7</span>Why marketing matters</h3>
+<ul><li>It helps farmers and processors compete at home and abroad, and creates access to markets.</li>
+<li>In the USA, <b>marketing</b> domestic food cost <b>$450 billion</b>, while <b>producing</b> it cost only <b>$125 billion</b>. Getting food to people costs far more than growing it.</li>
+<li>Marketing's role: <b>meet consumers' needs and make sure producers earn a profit</b>.</li>
+<li>Without effective marketing, a country's development is held back.</li></ul></div>
+
+<div class="sl"><h3><span class="s">S 8–9</span>The marketing bill</h3>
+<p>The <b>marketing bill</b> = all costs of getting the product from the <b>farm to the home</b> (processing, packing, transport, retail). The chart (1970–2000) shows consumer food spending split into the farmer's share (<b>farm value</b>) and the marketing bill. The marketing bill takes a larger and larger share over time, so the farmer gets a smaller part of what consumers pay. Slide 9 is a picture (skim).</p></div>
+
+<div class="sl"><h3><span class="s">S 10–11</span>From village markets to supermarkets</h3>
+<p><b>Before:</b> people ate what they or their neighbours grew, or bought directly from the farmer at the village market, if the harvest was good. Friday and Saturday fresh markets still exist.</p>
+<p><b>Modern agricultural revolution:</b> better technology and transport made <b>food surpluses</b> and global trade possible. Now we buy from <b>supermarkets</b> that source from thousands of farms worldwide. More variety is good for consumers, but a <b>challenge for farmers</b>: they now compete in a <b>global</b> market, not a local one.</p></div>
+
+<div class="sl"><h3><span class="s">S 12</span>Supermarket psychology (video)</h3>
+<p>A video on how supermarkets steer shoppers. Common examples (not on the slide, from general knowledge): milk and bread placed at the back so you walk past everything; expensive brands at eye level; sweets at the checkout. Skim.</p></div>
+
+<div class="sl"><h3><span class="s">S 13</span>Profitability and price</h3>
+<p>Good production decisions aren't enough. <b>Without markets offering reasonable prices, there's no profit.</b> The selling price affects profit directly:</p>
+<div class="formula">Profit (per unit) = Selling price − Unit cost of production</div></div>
+
+<div class="sl"><h3><span class="s">S 14</span>Target market</h3>
+<p>The <b>target market</b> is the specific group of customers a company wants to sell to and aims its marketing at. Identifying it is an essential first step in a marketing plan. You separate it from the whole market by:</p>
+<ul><li><b>Geography</b>: where they live (Al Ain vs Dubai)</li>
+<li><b>Buying power</b>: how much they can spend</li>
+<li><b>Demographics</b>: age, gender, income, family size</li>
+<li><b>Psychographics</b>: lifestyle, values, interests (health-conscious, eco-friendly)</li></ul>
+<p>Example: organic dates in premium packaging → target health-conscious (psychographic), higher-income (buying power) shoppers in Dubai (geography).</p></div>
+
+<div class="sl"><h3><span class="s">S 15–16</span>STP and positioning</h3>
+<div class="formula">1. Segmentation → 2. Targeting → 3. Positioning → 4. Marketing mix (4 Ps)</div>
+<ol><li><b>Segmentation</b>: split the whole market into groups with similar needs.</li>
+<li><b>Targeting</b>: choose which group(s) to serve.</li>
+<li><b>Positioning</b>: decide where your product fits in the market. Its <b>identity and value</b> that make it <b>stand out from competitors</b> ("the freshest local strawberries", "the cheapest eggs").</li>
+<li><b>Marketing mix</b>: design the 4 Ps for that group.</li></ol></div>
+
+<div class="sl"><h3><span class="s">S 17</span>The 4 Ps (marketing mix)</h3>
+<div class="tbl"><table>
+<tr><th>P</th><th>The question</th><th>Example (local strawberries)</th></tr>
+<tr><td><b>Product</b></td><td>Is it the right product to satisfy the target market?</td><td>Sweet, pesticide-free, in 250 g boxes</td></tr>
+<tr><td><b>Price</b></td><td>Is it the right price given market conditions?</td><td>A bit above imported, below premium organic</td></tr>
+<tr><td><b>Place</b></td><td>Is it available where the target market buys?</td><td>Sold in Spinneys and Waitrose, plus delivery apps</td></tr>
+<tr><td><b>Promotion</b></td><td>Are customers told the right way that it's available?</td><td>Instagram ads, in-store tasting</td></tr>
+</table></div>
+<p class="ex"><b>Exam signal:</b> location or distribution = <b>Place</b>. Advertising or communication = <b>Promotion</b>.</p></div>
+
+<div class="sl"><h3><span class="s">S 18</span>Market research</h3>
+<p>Studying the market: analysing changes in consumer lifestyles and preferences, and advising businesses how to take advantage. It collects and analyses data to understand <b>what consumers need, how much, and what they prefer</b>. Market research is how marketing "knows the demand before producing".</p></div>
+
+<div class="sl"><h3><span class="s">S 19–21</span>Marketing channels and the commodity chain</h3>
+<p><b>Marketing channels</b> = the routes products take from <b>producer to consumer</b>. A <b>distributor</b> is the manufacturer's direct contact for buyers. Wholesalers and retailers usually buy from distributors to resell.</p>
+<p>The typical commodity chain (slide 20):</p>
+<div class="tbl"><table>
+<tr><th>Stage</th><th>What happens</th></tr>
+<tr><td><b>1. Farm gate / producer</b></td><td>At or near the farm; where the product is <b>first exchanged</b></td></tr>
+<tr><td><b>2. Assembly</b></td><td>Small quantities from <b>many farmers</b> are <b>collected together</b>. Cuts marketing costs and lets small, remote sellers reach distant buyers</td></tr>
+<tr><td><b>3. Wholesale</b></td><td><b>Traders sell to other traders</b>, in large volumes (many 50 kg bags, tons)</td></tr>
+<tr><td><b>4. Retail / consumer</b></td><td>Sold to <b>end users</b> in small amounts (by the kg or bowl)</td></tr>
+</table></div>
+<p>Slide 21 shows the same idea as a chain for a fish market.</p></div>
+
+<div class="sl"><h3><span class="s">S 22</span>Types of markets for farm products</h3>
+<ul>
+<li><b>Auction markets</b>: buyers bid; highest bid wins (livestock, flowers)</li>
+<li><b>Direct sales</b>: farmer sells straight to the consumer</li>
+<li><b>Marketing cooperatives</b>: farmers sell together (Ch 12)</li>
+<li><b>Government</b>: the government buys (e.g. for reserves)</li>
+<li><b>Futures market</b>: trade contracts for future delivery at a set price (the hedging tool from Ch 10)</li>
+<li><b>Forward contracting</b>: a private agreement now to sell later at an agreed price</li>
+<li><b>Farmers' markets</b>; <b>pick-your-own</b> (customers harvest on the farm)</li>
+<li><b>Food brokers</b> (middlemen who arrange sales), <b>wholesalers</b>, <b>processors</b></li>
+<li><b>Agritourism</b>: activities that bring <b>visitors to the farm</b> (farm tours, stays)</li></ul>
+<p><b>Contract farming</b> (in the objectives, not on the slides): the farmer signs an agreement <i>before planting</i> to sell to a specific buyer (a supermarket, a processor), often at a set price and quality. It's very close to forward contracting. It cuts the farmer's price risk.</p></div>
+
+<div class="sl"><h3><span class="s">S 23</span>Commodity markets</h3>
+<p>A <b>commodity market</b> is where <b>raw products</b> are bought, sold or traded: oil, gold, coffee, wheat. In an <b>agricultural commodity market</b>, <b>financial speculators</b> invest in farm commodities to profit from price changes. Prices move with factors like climate change and biofuel demand. The slide's coffee chart shows how much prices swing (about 269 US cents per pound in Nov 2026). That swing is the price risk from Ch 10.</p></div>
+
+<div class="trap"><b>Chapter 15 traps:</b> knowing demand before producing = marketing; accepting the market price = selling. STP order. Place vs Promotion. Assembly = gathering from many small farmers; wholesale = trader to trader. Marketing bill = farm-to-home costs.</div>
+</section>
+
+<!-- ============ READING ============ -->
+<section id="read">
+<h2>How to read the long questions fast</h2>
+<p>The sample questions are long paragraphs on purpose. Most of the words are setting (Sharjah, juice, First Abu Dhabi Bank). You only need the numbers and what bucket each one goes in.</p>
+
+<h3>The 4-step method</h3>
+<ol class="steps">
+  <li><div><b>Read the last line first.</b> The task is at the end ("determine the financial status", "net income or profit"). That tells you which table to draw:
+    <br>"financial status / financial position / net worth / what it owns and owes" → <b>Balance sheet</b> (Assets − Liabilities = Equity).
+    <br>"profit / net income / income statement" → <b>Income statement</b> (Revenue − Expenses − Tax).</div></li>
+  <li><div><b>Draw the empty table before reading.</b> Two columns: left (Assets or Revenue), right (Liabilities or Expenses).</div></li>
+  <li><div><b>Go sentence by sentence. Each sentence with a number goes into one cell.</b> Convert it to a yearly AED figure right away (per month ×12, tons→kg ×1000, loan ÷ years). Skip sentences with no number.</div></li>
+  <li><div><b>Total each side, subtract, then apply tax last</b> (income statement only).</div></li>
+</ol>
+
+<h3>Signal words: which bucket?</h3>
+<div class="tbl"><table>
+<tr><th>If the sentence says…</th><th>It goes in</th><th>How to convert</th></tr>
+<tr><td>"sold", "produced and sold", "price per kg"</td><td><span class="tag t-rev">REVENUE</span></td><td>Price × Quantity. Watch the units: tons × 1000 = kg</td></tr>
+<tr><td>"dividend income", "received from shares", "interest received"</td><td><span class="tag t-rev">REVENUE</span></td><td>Add as-is</td></tr>
+<tr><td>"pays", "rent", "wages", "per month", "costs", "marketing", "maintenance", "fertilizer", "energy"</td><td><span class="tag t-exp">EXPENSE</span></td><td>Monthly × 12. Workers: number × wage × 12</td></tr>
+<tr><td>"equipment valued at X … service life of N years"</td><td><span class="tag t-exp">EXPENSE</span> depreciation</td><td>X ÷ N per year</td></tr>
+<tr><td>"borrowed X … repaid over N years … costs r%"</td><td><span class="tag t-exp">EXPENSE</span> (two lines)</td><td>Repayment X ÷ N, plus Interest X × r</td></tr>
+<tr><td>"tax of 10%"</td><td>Last step</td><td>Apply after Revenue − Expenses (see the warning below)</td></tr>
+<tr><td>"cash in bank", "unsold products / inventory left", "bought a machine"</td><td><span class="tag t-a">ASSET</span></td><td>Add as-is</td></tr>
+<tr><td>"loan balance", "not yet paid", "still owed to supplier", "salaries not paid"</td><td><span class="tag t-l">LIABILITY</span></td><td>Only what is <i>still owed</i> at year end</td></tr>
+<tr><td>"half of the loan was paid", "equal installments over 5 years"</td><td><span class="tag t-l">LIABILITY</span> (reduce it)</td><td>Old loan × 0.5; new loan − 1 year's installment</td></tr>
+<tr><td>"the owner gave / invested"</td><td><span class="tag t-e">CAPITAL</span></td><td>In the instructor's key this was listed with assets (see Q1)</td></tr>
+<tr><td>City names, bank names, "irrigation pumps, desalination machines…"</td><td><span class="tag t-x">IGNORE</span></td><td>Description only</td></tr>
+</table></div>
+
+<h3>Example: annotating Q2 as you read</h3>
+<div class="annot">
+<mark class="rev">500 tons</mark><sup>→500,000 kg</sup> at <mark class="rev">11.5 AED/kg</mark><sup>REV 5,750,000</sup> ·
+<mark class="rev">dividend 50,000</mark><sup>REV</sup> ·
+<mark class="exp">rent 80,000/yr</mark><sup>EXP</sup> ·
+<mark class="exp">10 workers × 4000/month</mark><sup>EXP ×12 = 480,000</sup> ·
+<mark class="exp">fertilizer 80,000</mark><sup>EXP</sup> ·
+<mark class="exp">energy 4000/month</mark><sup>EXP ×12 = 48,000</sup> ·
+<mark class="exp">loan 1.5M over 5 yrs</mark><sup>EXP 300,000</sup> <mark class="exp">at 5%</mark><sup>EXP 75,000</sup> ·
+<mark class="exp">marketing 60,000</mark><sup>EXP</sup> ·
+<mark class="exp">equipment 5M, life 10 yrs</mark><sup>EXP 500,000</sup> ·
+<mark class="exp">maintenance 150,000</mark><sup>EXP</sup> ·
+tax 10%<sup>LAST</sup>
+</div>
+
+<h3>Unit traps the instructor uses</h3>
+<div class="grid2">
+  <div class="box"><h4>Time</h4><ul><li>"per month" → ×12</li><li>"per day" → ×30 for a month (slides use 30 days)</li><li>"per annum" = per year, use as-is</li></ul></div>
+  <div class="box"><h4>Quantity and money</h4><ul><li>tons × 1000 = kg (price is per kg)</li><li>"million" → write all the zeros</li><li>"increase by 10%" → new price = old × 1.10</li></ul></div>
+</div>
+
+<h3>For multiple-choice questions</h3>
+<ul>
+  <li>Read the <b>question line</b> first, then the scenario. Look for the one word that decides it: "probability known" (risk), "same stage" (horizontal), "owned by one person" (sole proprietorship).</li>
+  <li>Circle <b>NOT / EXCEPT / LEAST</b>. These flip the answer.</li>
+  <li>If two options look right, one is usually the <b>paired opposite</b> (e.g. hygiene vs motivator). Ask which side of the pair the scenario is on.</li>
+  <li>For a calculation MCQ, the wrong options are usually what you get if you forget ×12, use revenue instead of profit, or skip one step. If your answer matches an option, check you didn't skip a step.</li>
+</ul>
+</section>
+
+<!-- ============ CALCULATIONS ============ -->
+<section id="calc">
+<h2>Calculations: the two templates</h2>
+<p>Everything numeric in chapters 9 and 14 is one of these two tables. Learn the shape; then any question is just filling in cells.</p>
+
+<div class="formula">
+<b>Ch 9 basics</b><br>
+Revenue = Price × Quantity sold<br>
+Profit = Revenue − Costs<br>
+Production (tons) = Area (ha) × Yield (tons/ha)<br>
+Profit margin = Profit ÷ Revenue × 100%   <span style="color:var(--muted)">(Ch 14 s8: 18,000 ÷ 60,000 = 30%)</span><br><br>
+<b>Income statement</b> (over a year: "how did we do?")<br>
+Net income = Revenue − Expenses − Tax<br>
+Depreciation per year = Asset value ÷ Service life (years)<br>
+Loan interest per year = Loan × rate<br><br>
+<b>Balance sheet</b> (one day, 31 Dec: "what do we own and owe?")<br>
+Assets = Liabilities + Owner's Equity   →   Equity = Assets − Liabilities
+</div>
+
+<h3>Sample Q1: Balance sheet (juice factory, Sharjah)</h3>
+<p>Task line: "determine the <b>financial status</b>" → balance sheet. This is the instructor's own solution, laid out so you can see each sentence's bucket.</p>
+<div class="tbl"><table>
+<tr><th>Assets</th><th>AED</th><th>Liabilities</th><th>AED</th></tr>
+<tr><td>Cash in bank</td><td class="n">20,000,000</td><td>Old loan: 8M, half paid → 8M × 0.5</td><td class="n">4,000,000</td></tr>
+<tr><td>Inventory (unsold juice)</td><td class="n">6,000,000</td><td>New loan: 3M ÷ 5 = 600k/yr; one year paid → 600k × 4</td><td class="n">2,400,000</td></tr>
+<tr><td>Capital paid in by owner</td><td class="n">4,000,000</td><td>Payable to fruit supplier</td><td class="n">7,000,000</td></tr>
+<tr><td>Machinery (new machine)</td><td class="n">3,000,000</td><td>Unpaid worker salaries</td><td class="n">1,500,000</td></tr>
+<tr class="total"><td>Total assets</td><td class="n">33,000,000</td><td>Total liabilities</td><td class="n">14,900,000</td></tr>
+<tr class="total"><td colspan="3">Equity (net worth) = 33,000,000 − 14,900,000</td><td class="n">18,100,000</td></tr>
+</table></div>
+<p class="skip"><b>Note:</b> The solution lists the owner's 4M in the assets column, so follow that layout. The two loan lines are where most marks are lost: the old loan uses "half paid", and the new loan loses one installment.</p>
+
+<h3>Sample Q2a: Income statement (strawberries, Al Ain, 2025)</h3>
+<div class="tbl"><table>
+<tr><th>Revenue</th><th>AED</th><th>Expenses</th><th>AED</th></tr>
+<tr><td>Sales: 500,000 kg × 11.5</td><td class="n">5,750,000</td><td>Land rent</td><td class="n">80,000</td></tr>
+<tr><td>Dividend income</td><td class="n">50,000</td><td>Wages: 10 × 4,000 × 12</td><td class="n">480,000</td></tr>
+<tr><td></td><td></td><td>Fertilizer and chemicals</td><td class="n">80,000</td></tr>
+<tr><td></td><td></td><td>Energy: 4,000 × 12</td><td class="n">48,000</td></tr>
+<tr><td></td><td></td><td>Loan repayment: 1.5M ÷ 5</td><td class="n">300,000</td></tr>
+<tr><td></td><td></td><td>Loan interest: 1.5M × 5%</td><td class="n">75,000</td></tr>
+<tr><td></td><td></td><td>Marketing</td><td class="n">60,000</td></tr>
+<tr><td></td><td></td><td>Depreciation: 5M ÷ 10</td><td class="n">500,000</td></tr>
+<tr><td></td><td></td><td>Maintenance (outsourced)</td><td class="n">150,000</td></tr>
+<tr class="total"><td>Total revenue</td><td class="n">5,800,000</td><td>Total expenses</td><td class="n">1,773,000</td></tr>
+<tr class="total"><td colspan="3">Gross profit before tax = 5,800,000 − 1,773,000</td><td class="n">4,027,000</td></tr>
+</table></div>
+
+<div class="warn"><b>Confirm the tax step with the instructor.</b> The solution file calculates the 10% tax on total expenses (1,773,000 × 10% = 177,300), giving net profit <span class="num">3,849,700</span>. Its label says "% of Gross Profit", which would give tax 402,700 and net profit <span class="num">3,624,300</span>. Ask which method will be marked. On a multiple-choice question, check which of the two numbers is in the options.</div>
+
+<h3>Sample Q2b: Price up 10% in 2026</h3>
+<ul>
+  <li>New price = 11.5 × 1.10 = <span class="num">12.65</span> AED/kg → sales = 500,000 × 12.65 = <span class="num">6,325,000</span>; plus dividend → revenue <span class="num">6,375,000</span>.</li>
+  <li>The solution <b>drops the loan repayment (300,000) and interest (75,000)</b> in 2026 because the loan is over. That is the meaning of "unless a transaction does not exist". Expenses = 1,773,000 − 375,000 = <span class="num">1,398,000</span>.</li>
+  <li>Gross profit = 6,375,000 − 1,398,000 = <span class="num">4,977,000</span>.</li>
+  <li>Net profit, using the solution file's method: 4,977,000 − 139,800 = <span class="num">4,837,200</span>. If tax is taken on gross profit instead: 4,977,000 × 0.9 = <span class="num">4,479,300</span>.</li>
+</ul>
+<div class="trap"><b>The lesson of 2b.</b> Every year, ask of each line: does this still happen? Loans end, a one-off purchase doesn't repeat, but depreciation keeps going until the asset's service life ends.</div>
+
+<h3>Ch 9 worked example (slide 23): apples</h3>
+<p>10 ha × 65 t/ha = 650 t. Revenue 650 × $418 = $271,700. Costs 650 × $296 = $192,400. Profit $79,300. Same pattern as above: quantity first, then × price, then × cost.</p>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+<h2>Self-test</h2>
+<p>Answer in your head, then click to check. If you miss one, go back to that chapter's slides.</p>
+
+<details><summary>A farmer chooses to grow tomatoes instead of cucumbers this season. Which of the 4 economic decisions is this?</summary><p class="ans"><b>What to produce.</b> "How" would be about the mix of labour and machines; "how much" about quantity. (Ch 9, s5)</p></details>
+<details><summary>A farmer sells 20 kg/day at 15 AED/kg with daily costs of 120 AED. What's the profit for a 30-day month?</summary><p class="ans">Revenue 20×15×30 = 9,000; costs 120×30 = 3,600; <b>profit 5,400</b>. A common wrong option is 180 (one day only). (Ch 9, s17/20)</p></details>
+<details><summary>"Based on 20 years of rainfall data, there's a 25% chance of a dry season." Risk or uncertainty?</summary><p class="ans"><b>Risk</b>: the probability is known from historical data. (Ch 10, s7, s9)</p></details>
+<details><summary>A brand-new crop disease appears that scientists have never seen. Risk or uncertainty?</summary><p class="ans"><b>Uncertainty</b>: no known probability. (Ch 10, s8, s10)</p></details>
+<details><summary>A student refuses the coin-flip bet because they don't want to lose any points. Risk preference?</summary><p class="ans"><b>Risk averse.</b> (Ch 10, s5)</p></details>
+<details><summary>What's the main risk-management tool described in Ch 10, and how does it work?</summary><p class="ans"><b>Diversification</b>: several enterprises, so one crop failure isn't a total loss. (Ch 10, s17)</p></details>
+<details><summary>A company sells tractors and seeds to farmers. Input or output sector?</summary><p class="ans"><b>Input</b>: it helps production. Processing, transport and distribution are output. (Ch 11, s3)</p></details>
+<details><summary>Plants grow with roots hanging in the air, fed by a nutrient mist. What system is this?</summary><p class="ans"><b>Aeroponics.</b> In water = hydroponics; fish + plants = aquaponics. (Ch 11, s28–31)</p></details>
+<details><summary>In aquaponics, what do bacteria turn fish ammonia into, and who uses it?</summary><p class="ans">Ammonia → nitrites → <b>nitrates</b>, which <b>plants</b> use as fertilizer while cleaning the water for the fish. (Ch 11, s31)</p></details>
+<details><summary>Golden rice was engineered to add which nutrient?</summary><p class="ans"><b>Vitamin A.</b> (Ch 11, s17)</p></details>
+<details><summary>BST increases what, and by how much?</summary><p class="ans"><b>Milk production in cows, by 30–40%.</b> (Ch 11, s20)</p></details>
+<details><summary>Feed conversion ratio went from 3.25 to 1.9. Is that an improvement?</summary><p class="ans"><b>Yes.</b> Less feed per pound of meat. Lower is better. (Ch 11, s23)</p></details>
+<details><summary>A farmer's business fails and the bank takes their house to pay the business debt. What kind of business was it, most likely?</summary><p class="ans"><b>Sole proprietorship</b> (or partnership): unlimited liability. A corporation protects personal assets. (Ch 12, s8–10)</p></details>
+<details><summary>Which business type faces double taxation?</summary><p class="ans"><b>Corporation.</b> (Ch 12, s10)</p></details>
+<details><summary>A poultry processor buys a feed mill that supplies its farms. Which integration?</summary><p class="ans"><b>Vertical, backward</b> (toward inputs). Buying another poultry processor would be horizontal. (Ch 12, s12–14)</p></details>
+<details><summary>Farmers form a group to buy fertilizer in bulk at lower prices. Which kind of cooperative?</summary><p class="ans"><b>Supply (purchasing) cooperative.</b> Selling crops together = marketing co-op. (Ch 12, s19)</p></details>
+<details><summary>Is a cooperative formed to maximize profit?</summary><p class="ans"><b>No.</b> It serves members at or near cost. (Ch 12, s17)</p></details>
+<details><summary>A document listing the skills and experience a farm supervisor must have is a…</summary><p class="ans"><b>Job specification</b> (the person). Duties of the job = job description. (Ch 13, s6)</p></details>
+<details><summary>An employee feels underpaid compared to a coworker doing the same work. Which theory?</summary><p class="ans"><b>Adams' Equity theory.</b> (Ch 13, s12)</p></details>
+<details><summary>According to Herzberg, good pay and job security are…</summary><p class="ans"><b>Hygiene factors</b>: they prevent dissatisfaction but don't motivate. (Ch 13, s13)</p></details>
+<details><summary>Which Maslow level is "the desire for status and position"?</summary><p class="ans"><b>Self-esteem.</b> (Ch 13, s11)</p></details>
+<details><summary>Recording every sales receipt in a journal is bookkeeping or accounting?</summary><p class="ans"><b>Bookkeeping.</b> Summarizing it into reports and strategy = accounting. (Ch 14, s7)</p></details>
+<details><summary>Equipment worth 600,000 AED with a 10-year life. Annual depreciation?</summary><p class="ans"><b>60,000 AED</b> per year, recorded as an expense. (Ch 14, s14; sample Q2)</p></details>
+<details><summary>Assets 900,000; liabilities 350,000. Owner's equity?</summary><p class="ans"><b>550,000.</b> Equity = Assets − Liabilities. (Ch 14, s11–12)</p></details>
+<details><summary>Deciding <i>how to pay</i> for a new greenhouse (loan or owner's money) is which finance-manager decision?</summary><p class="ans"><b>Financing decision.</b> Deciding <i>whether</i> to build it = investment decision. (Ch 14, s13)</p></details>
+<details><summary>Who are "debtors"?</summary><p class="ans">People who <b>owe you</b> money. Creditors are people you owe. (Ch 14, s18)</p></details>
+<details><summary>Studying consumer demand before planting is selling or marketing?</summary><p class="ans"><b>Marketing.</b> (Ch 15, s6)</p></details>
+<details><summary>Which of the 4 Ps is "making sure the product is available at the right location"?</summary><p class="ans"><b>Place.</b> (Ch 15, s17)</p></details>
+<details><summary>Put STP in order.</summary><p class="ans"><b>Segmentation → Targeting → Positioning</b> → then choose the marketing mix. (Ch 15, s15)</p></details>
+<details><summary>In the commodity chain, where are small quantities from many farmers gathered together?</summary><p class="ans"><b>Assembly</b> market (farm gate → assembly → wholesale → retail). (Ch 15, s20)</p></details>
+<details><summary>Bringing paying visitors to your farm is called…</summary><p class="ans"><b>Agritourism.</b> (Ch 15, s22)</p></details>
+</section>
+
+<footer>Built from the chapter 9–15 slides, the sample workout question and its solution file. Slide numbers match the PPT files' slide order.</footer>
+</div>
+</body>
+</html>
