@@ -94,12 +94,15 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-
 .sl h3 .s{background:var(--wheat-soft);border-color:var(--wheat);color:var(--wheat)}
 .ex{font-size:.93rem;border-left:3px solid var(--accent);padding-left:.8rem}
 .pic{font-size:.88rem;color:var(--muted);font-style:italic}
-.notice{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--wheat);border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin-bottom:1.2rem;display:grid;gap:.5rem}
+.notice{background:var(--wheat-soft);border:3px solid var(--wheat);border-radius:10px;padding:1.2rem 1.3rem;margin-bottom:1.2rem;display:grid;gap:.75rem;font-size:1.05rem;font-weight:500}
+.notice::before{content:"Please read first";font:800 1.4rem/1.2 var(--display);color:var(--wheat)}
+.notice b{font-weight:800}
 .notice p{margin:0}
 .star-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
-.star{display:inline-block;text-decoration:none;font-weight:600;color:var(--surface);background:var(--accent);padding:.45rem .9rem;border-radius:999px}
+.star{display:inline-block;text-decoration:none;font-weight:800;font-size:1.1rem;color:var(--surface);background:var(--wheat);padding:.6rem 1.2rem;border-radius:999px;box-shadow:0 2px 0 color-mix(in srgb,var(--fg) 25%,transparent)}
 .star:hover,.star:focus-visible{filter:brightness(1.1);outline:2px solid var(--accent);outline-offset:2px}
-.star-how{font-size:.85rem;color:var(--muted)}
+.star-how{font-size:.9rem;font-weight:400;color:var(--muted)}
+.star-row{font-weight:700}
 .howto{background:var(--accent);color:var(--surface);border-radius:10px;padding:1.2rem 1.3rem;margin-bottom:1.2rem;display:grid;gap:.7rem}
 .howto p{margin:0}
 .howto-title{font:800 1.4rem/1.2 var(--display)}
