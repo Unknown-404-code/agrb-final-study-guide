@@ -103,13 +103,21 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-
 .star:hover,.star:focus-visible{filter:brightness(1.1);outline:2px solid var(--accent);outline-offset:2px}
 .star-how{font-size:.9rem;font-weight:400;color:var(--muted)}
 .star-row{font-weight:700}
-.howto{background:var(--accent);color:var(--surface);border-radius:10px;padding:1.2rem 1.3rem;margin-bottom:1.2rem;display:grid;gap:.7rem}
+.howto{background:#2f6b3a;color:#ffffff;border-radius:10px;padding:1.2rem 1.3rem;margin-bottom:1.2rem;display:grid;gap:.7rem}
 .howto p{margin:0}
 .howto-title{font:800 1.4rem/1.2 var(--display)}
 .howto-tag{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;font-size:1.15rem}
 .howto .s{background:var(--wheat-soft);border-color:var(--wheat);color:var(--wheat)}
 .howto .s.big{font-size:1.5rem;padding:.25rem .7rem;border-width:2px}
-.howto-push{font-weight:700;font-size:1.08rem;background:color-mix(in srgb,var(--surface) 18%,transparent);padding:.6rem .8rem;border-radius:6px}
+.howto-push{font-weight:700;font-size:1.08rem;background:rgba(255,255,255,.16);padding:.6rem .8rem;border-radius:6px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.theme-toggle{display:inline-flex;align-items:center;gap:.55rem;background:none;border:0;padding:.3rem 0;cursor:pointer;color:var(--fg);font:600 .9rem var(--body)}
+.tt-track{width:2.8rem;height:1.55rem;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
+.tt-knob{position:absolute;top:.2rem;left:.2rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.theme-toggle[aria-checked="true"] .tt-track{background:#3f8f4e}
+.theme-toggle[aria-checked="true"] .tt-knob{transform:translateX(1.25rem)}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.tt-track,.tt-knob{transition:none}}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
@@ -119,9 +127,13 @@ html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
 
 <div class="wrap">
 <header class="top">
+  <div class="top-row">
   <span class="eyebrow">AGRB 210 · Final exam · Chapters 9–15</span>
+  <button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode">
+    <span class="tt-track"><span class="tt-knob"></span></span><span class="tt-label">Dark mode</span>
+  </button>
+  </div>
   <h1>AGRB Final Study Guide</h1>
-  <p>Each chapter is taught slide by slide, in the same order as the PPT. Open the PPT next to this page. When you see a slide tag like <span class="s">S 5</span>, look at that slide, then read the explanation here. Picture-only slides are marked so you can skip them quickly.</p>
 </header>
 
 <div class="notice" role="note">
@@ -997,5 +1009,19 @@ Assets = Liabilities + Owner's Equity   →   Equity = Assets − Liabilities
 
 <footer>Built from the chapter 9–15 slides, the sample workout question and its solution file. Slide numbers match the PPT files' slide order.</footer>
 </div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme-toggle');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function sync(){btn.setAttribute('aria-checked',isDark()?'true':'false')}
+  try{var saved=localStorage.getItem('agrb-theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
+  sync();
+  btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark'; root.setAttribute('data-theme',next); sync();
+    try{localStorage.setItem('agrb-theme',next)}catch(e){}
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
+})();
+</script>
 </body>
 </html>
