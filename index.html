@@ -141,6 +141,8 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-
 .qfb{margin-top:.7rem;padding:.6rem .8rem;border-radius:6px;background:var(--bg);font-size:.93rem}
 .qok{color:var(--rev)}.qno{color:var(--exp)}.qnote{color:var(--accent)}
 .qslide{color:var(--muted);font-size:.85rem}
+details.sol summary::before{content:"✓";background:var(--accent)}
+details.sol summary{color:var(--accent)}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
@@ -175,7 +177,7 @@ html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
 
 <nav class="toc" aria-label="Sections">
   <a href="#plan">Plan</a>
-  <a href="#c9">Ch 9</a><a href="#c10">Ch 10</a><a href="#c11">Ch 11</a><a href="#c12">Ch 12</a><a href="#c13">Ch 13</a><a href="#c14">Ch 14</a><a href="#c15">Ch 15</a><a href="#read">Read Qs fast</a><a href="#calc">Calculations</a><a href="#quiz">Self-test</a>
+  <a href="#c9">Ch 9</a><a href="#c10">Ch 10</a><a href="#c11">Ch 11</a><a href="#c12">Ch 12</a><a href="#c13">Ch 13</a><a href="#c14">Ch 14</a><a href="#c15">Ch 15</a><a href="#read">Read Qs fast</a><a href="#calc">Calculations</a><a href="#practice">Practice</a><a href="#quiz">Self-test</a>
 </nav>
 
 <!-- ============ PLAN ============ -->
@@ -184,7 +186,7 @@ html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
 <ol class="steps">
   <li><div><b>Today (Dec 6): chapters 9, 10, 11.</b> About 2½ hours. Go slide by slide with the PPT open. At the end of each chapter, read the "traps" box and try to explain the chapter out loud in 2 minutes.</div></li>
   <li><div><b>Dec 7: chapters 12, 13, 14.</b> About 2½ hours. Give chapter 14 the most time: the calculation questions are built on it.</div></li>
-  <li><div><b>Dec 8: chapter 15, then calculations and the self-test.</b> Read <a href="#read">Read Qs fast</a> and <a href="#calc">Calculations</a>, redo both sample questions on paper without looking, then do the <a href="#quiz">self-test</a>. Reopen the chapter for anything you miss.</div></li>
+  <li><div><b>Dec 8: chapter 15, then calculations and the self-test.</b> Read <a href="#read">Read Qs fast</a> and <a href="#calc">Calculations</a>, redo both sample questions on paper without looking, try the <a href="#practice">practice questions</a>, then do the <a href="#quiz">self-test</a>. Reopen the chapter for anything you miss.</div></li>
 </ol>
 <div class="trap"><b>The instructor's MCQ style.</b> The in-slide questions (9.1–9.3, 14.1) are short "apply the definition" questions with 3–4 options. Expect the same: a scenario plus "which type / which term is this?" Understanding the <i>difference between paired terms</i> (risk vs uncertainty, horizontal vs vertical, hygiene vs motivator…) is the single most useful thing to study.</div>
 </section>
@@ -1104,6 +1106,58 @@ Assets = Liabilities + Owner's Equity   →   Equity = Assets − Liabilities
 
 <h3>Ch 9 worked example (slide 23): apples</h3>
 <p>10 ha × 65 t/ha = 650 t. Revenue 650 × $418 = $271,700. Costs 650 × $296 = $192,400. Profit $79,300. Same pattern as above: quantity first, then × price, then × cost.</p>
+
+<h2 id="practice" style="margin-top:2.5rem">Practice: try it yourself</h2>
+<p>Two new questions in the same style as the samples. Solve them on paper first, then open the answer. Use the reading method: underline the task line, then put each sentence in a bucket (asset, liability, revenue, expense, or <i>ignore</i>).</p>
+
+<h3>Practice 1: Balance sheet (date palm farm, Liwa)</h3>
+<div class="ex"><p>On 31 December 2025, Mr. Saeed wants to know the <b>financial status</b> of his date palm farm in Liwa. The farm has AED 12,000,000 in its bank account. Dates worth AED 3,500,000 are stored and not yet sold. Mr. Saeed paid AED 5,000,000 of his own money into the farm as capital. This year the farm bought a tractor and irrigation pumps for AED 2,000,000. Three years ago the farm took a loan of AED 6,000,000 and has paid one quarter of it. This year it took a new loan of AED 2,500,000 to be repaid in equal installments over 5 years, and the first installment has been paid. The farm still owes the packaging supplier AED 1,200,000, and workers' salaries of AED 800,000 are unpaid. The farm expects sales of AED 9,000,000 next year.</p></div>
+<details class="sol"><summary>Show answer</summary>
+<div class="tbl"><table>
+<tr><th>Assets</th><th>AED</th><th>Liabilities</th><th>AED</th></tr>
+<tr><td>Cash in bank</td><td class="n">12,000,000</td><td>Old loan: 6M, ¼ paid → 6M × ¾</td><td class="n">4,500,000</td></tr>
+<tr><td>Inventory (stored dates)</td><td class="n">3,500,000</td><td>New loan: 2.5M ÷ 5 = 500k/yr; one paid → 500k × 4</td><td class="n">2,000,000</td></tr>
+<tr><td>Capital paid in by owner</td><td class="n">5,000,000</td><td>Payable to packaging supplier</td><td class="n">1,200,000</td></tr>
+<tr><td>Machinery (tractor + pumps)</td><td class="n">2,000,000</td><td>Unpaid salaries</td><td class="n">800,000</td></tr>
+<tr class="total"><td>Total assets</td><td class="n">22,500,000</td><td>Total liabilities</td><td class="n">8,500,000</td></tr>
+<tr class="total"><td colspan="3">Equity (net worth) = 22,500,000 − 8,500,000</td><td class="n">14,000,000</td></tr>
+</table></div>
+<div class="trap"><b>Trap:</b> "Expected sales of 9,000,000 next year" is <b>not</b> on the balance sheet. A balance sheet is one day (31 Dec) and only lists what the farm owns or owes <i>now</i>. Future sales haven't happened yet, so ignore that sentence.</div>
+<p class="skip">Capital goes in the assets column to match the instructor's layout in Sample Q1.</p>
+</details>
+
+<h3>Practice 2a: Income statement (tomato greenhouse, Abu Dhabi, 2025)</h3>
+<div class="ex"><p>A tomato greenhouse in Abu Dhabi wants to find its <b>net profit for 2025</b>. It sold 300,000 kg of tomatoes at AED 8/kg. It also earned AED 40,000 from renting out a storage room. It employs 6 workers at AED 3,000 per month each. Land rent is AED 60,000 per year, seeds and fertilizer cost AED 90,000, and electricity is AED 3,000 per month. The farm took a loan of AED 1,000,000, repaid in equal parts over 4 years, at 6% interest per year. The greenhouse structure cost AED 2,400,000 and has a service life of 8 years. Marketing cost AED 45,000. Tax is 10%.</p></div>
+<details class="sol"><summary>Show answer</summary>
+<div class="tbl"><table>
+<tr><th>Revenue</th><th>AED</th><th>Expenses</th><th>AED</th></tr>
+<tr><td>Sales: 300,000 kg × 8</td><td class="n">2,400,000</td><td>Wages: 6 × 3,000 × 12</td><td class="n">216,000</td></tr>
+<tr><td>Rental income</td><td class="n">40,000</td><td>Land rent</td><td class="n">60,000</td></tr>
+<tr><td></td><td></td><td>Seeds and fertilizer</td><td class="n">90,000</td></tr>
+<tr><td></td><td></td><td>Electricity: 3,000 × 12</td><td class="n">36,000</td></tr>
+<tr><td></td><td></td><td>Loan repayment: 1M ÷ 4</td><td class="n">250,000</td></tr>
+<tr><td></td><td></td><td>Loan interest: 1M × 6%</td><td class="n">60,000</td></tr>
+<tr><td></td><td></td><td>Depreciation: 2.4M ÷ 8</td><td class="n">300,000</td></tr>
+<tr><td></td><td></td><td>Marketing</td><td class="n">45,000</td></tr>
+<tr class="total"><td>Total revenue</td><td class="n">2,440,000</td><td>Total expenses</td><td class="n">1,057,000</td></tr>
+<tr class="total"><td colspan="3">Gross profit before tax = 2,440,000 − 1,057,000</td><td class="n">1,383,000</td></tr>
+</table></div>
+<p><b>Net profit (tax step):</b> using the solution file's method (10% of expenses): 1,057,000 × 10% = 105,700 → net profit <span class="num">1,277,300</span>. If tax is taken on gross profit: 1,383,000 × 10% = 138,300 → net profit <span class="num">1,244,700</span>. See the note under Sample Q2a.</p>
+<div class="trap"><b>Where marks are lost:</b> forgetting × 12 on monthly items (wages, electricity), and putting the full 2,400,000 greenhouse cost as an expense instead of the yearly depreciation (2.4M ÷ 8).</div>
+</details>
+
+<h3>Practice 2b: Same greenhouse in 2026</h3>
+<div class="ex"><p>In 2026 the tomato price falls by 5% and the farm sells the same quantity. The farm paid off the whole loan at the end of 2025. It hires 2 more workers at the same salary. Everything else stays the same. Find the net profit for 2026.</p></div>
+<details class="sol"><summary>Show answer</summary>
+<ul>
+  <li>New price = 8 × 0.95 = <span class="num">7.6</span> AED/kg → sales = 300,000 × 7.6 = <span class="num">2,280,000</span>; plus rental income → revenue <span class="num">2,320,000</span>.</li>
+  <li>Loan is gone: drop repayment (250,000) and interest (60,000) = −310,000.</li>
+  <li>2 more workers: 2 × 3,000 × 12 = +72,000 (wages become 8 × 3,000 × 12 = 288,000).</li>
+  <li>Expenses = 1,057,000 − 310,000 + 72,000 = <span class="num">819,000</span>. Depreciation <b>stays</b> (300,000): the greenhouse still has 7 years of life left.</li>
+  <li>Gross profit = 2,320,000 − 819,000 = <span class="num">1,501,000</span>.</li>
+  <li>Net profit, solution file's method: 1,501,000 − 81,900 = <span class="num">1,419,100</span>. If tax is on gross profit: 1,501,000 × 0.9 = <span class="num">1,350,900</span>.</li>
+</ul>
+</details>
 </section>
 
 <!-- ============ QUIZ ============ -->
