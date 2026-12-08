@@ -118,6 +118,29 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-
 .theme-toggle[aria-checked="true"] .tt-knob{transform:translateX(1.25rem)}
 .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.tt-track,.tt-knob{transition:none}}
+.quiz-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 3rem);z-index:4;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;margin-top:1rem}
+.quiz-score{font:600 .95rem var(--mono);font-variant-numeric:tabular-nums}
+.quiz-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.qbtn{font:600 .9rem var(--body);border-radius:999px;padding:.5rem 1rem;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:var(--surface)}
+.qbtn.ghost{background:transparent;color:var(--accent)}
+.qbtn:focus-visible,.qopt:focus-visible{outline:2px solid var(--wheat);outline-offset:2px}
+.quiz{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.8rem;counter-reset:q}
+.qcard{counter-increment:q;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.qtext{margin:0 0 .7rem;font-weight:600}
+.qtext::before{content:counter(q) ". ";color:var(--wheat);font-family:var(--mono)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+@media (max-width:560px){.qopts{grid-template-columns:1fr}}
+.qopt{display:flex;gap:.6rem;align-items:center;text-align:left;font:500 .93rem/1.35 var(--body);color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:.55rem .7rem;cursor:pointer;min-width:0}
+.qopt:hover:not(:disabled){border-color:var(--accent)}
+.qopt:disabled{cursor:default}
+.qletter{flex:none;font:700 .78rem var(--mono);width:1.6rem;height:1.6rem;display:grid;place-items:center;border-radius:50%;background:var(--line);color:var(--fg)}
+.qopt.right{border-color:var(--rev);background:color-mix(in srgb,var(--rev) 14%,var(--surface))}
+.qopt.right .qletter{background:var(--rev);color:var(--surface)}
+.qopt.wrong{border-color:var(--exp);background:color-mix(in srgb,var(--exp) 14%,var(--surface))}
+.qopt.wrong .qletter{background:var(--exp);color:var(--surface)}
+.qfb{margin-top:.7rem;padding:.6rem .8rem;border-radius:6px;background:var(--bg);font-size:.93rem}
+.qok{color:var(--rev)}.qno{color:var(--exp)}.qnote{color:var(--accent)}
+.qslide{color:var(--muted);font-size:.85rem}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
@@ -1086,41 +1109,101 @@ Assets = Liabilities + Owner's Equity   →   Equity = Assets − Liabilities
 <!-- ============ QUIZ ============ -->
 <section id="quiz">
 <h2>Self-test</h2>
-<p>Answer in your head, then click to check. If you miss one, go back to that chapter's slides.</p>
-
-<details><summary>A farmer chooses to grow tomatoes instead of cucumbers this season. Which of the 4 economic decisions is this?</summary><p class="ans"><b>What to produce.</b> "How" would be about the mix of labour and machines; "how much" about quantity. (Ch 9, s5)</p></details>
-<details><summary>A farmer sells 20 kg/day at 15 AED/kg with daily costs of 120 AED. What's the profit for a 30-day month?</summary><p class="ans">Revenue 20×15×30 = 9,000; costs 120×30 = 3,600; <b>profit 5,400</b>. A common wrong option is 180 (one day only). (Ch 9, s17/20)</p></details>
-<details><summary>"Based on 20 years of rainfall data, there's a 25% chance of a dry season." Risk or uncertainty?</summary><p class="ans"><b>Risk</b>: the probability is known from historical data. (Ch 10, s7, s9)</p></details>
-<details><summary>A brand-new crop disease appears that scientists have never seen. Risk or uncertainty?</summary><p class="ans"><b>Uncertainty</b>: no known probability. (Ch 10, s8, s10)</p></details>
-<details><summary>A student refuses the coin-flip bet because they don't want to lose any points. Risk preference?</summary><p class="ans"><b>Risk averse.</b> (Ch 10, s5)</p></details>
-<details><summary>A government changes its drought policy and farmers lose support. Which of the 5 risk sources is this?</summary><p class="ans"><b>Institutional risk</b>: it comes from government policy. Drought itself would be production risk. (Ch 10, s11)</p></details>
-<details><summary>What's the main risk-management tool described in Ch 10, and how does it work?</summary><p class="ans"><b>Diversification</b>: several enterprises, so one crop failure isn't a total loss. (Ch 10, s17)</p></details>
-<details><summary>A company sells tractors and seeds to farmers. Input or output sector?</summary><p class="ans"><b>Input</b>: it helps production. Processing, transport and distribution are output. (Ch 11, s3)</p></details>
-<details><summary>Plants grow with roots hanging in the air, fed by a nutrient mist. What system is this?</summary><p class="ans"><b>Aeroponics.</b> In water = hydroponics; fish + plants = aquaponics. (Ch 11, s28–31)</p></details>
-<details><summary>In aquaponics, what do bacteria turn fish ammonia into, and who uses it?</summary><p class="ans">Ammonia → nitrites → <b>nitrates</b>, which <b>plants</b> use as fertilizer while cleaning the water for the fish. (Ch 11, s31)</p></details>
-<details><summary>Golden rice was engineered to add which nutrient?</summary><p class="ans"><b>Vitamin A.</b> (Ch 11, s17)</p></details>
-<details><summary>BST increases what, and by how much?</summary><p class="ans"><b>Milk production in cows, by 30–40%.</b> (Ch 11, s20)</p></details>
-<details><summary>Feed conversion ratio went from 3.25 to 1.9. Is that an improvement?</summary><p class="ans"><b>Yes.</b> Less feed per pound of meat. Lower is better. (Ch 11, s23)</p></details>
-<details><summary>A farmer's business fails and the bank takes their house to pay the business debt. What kind of business was it, most likely?</summary><p class="ans"><b>Sole proprietorship</b> (or partnership): unlimited liability. A corporation protects personal assets. (Ch 12, s8–10)</p></details>
-<details><summary>Which business type faces double taxation?</summary><p class="ans"><b>Corporation.</b> (Ch 12, s10)</p></details>
-<details><summary>A poultry processor buys a feed mill that supplies its farms. Which integration?</summary><p class="ans"><b>Vertical, backward</b> (toward inputs). Buying another poultry processor would be horizontal. (Ch 12, s12–14)</p></details>
-<details><summary>Farmers form a group to buy fertilizer in bulk at lower prices. Which kind of cooperative?</summary><p class="ans"><b>Supply (purchasing) cooperative.</b> Selling crops together = marketing co-op. (Ch 12, s19)</p></details>
-<details><summary>Is a cooperative formed to maximize profit?</summary><p class="ans"><b>No.</b> It serves members at or near cost. (Ch 12, s17)</p></details>
-<details><summary>A document listing the skills and experience a farm supervisor must have is a…</summary><p class="ans"><b>Job specification</b> (the person). Duties of the job = job description. (Ch 13, s6)</p></details>
-<details><summary>An employee feels underpaid compared to a coworker doing the same work. Which theory?</summary><p class="ans"><b>Adams' Equity theory.</b> (Ch 13, s12)</p></details>
-<details><summary>According to Herzberg, good pay and job security are…</summary><p class="ans"><b>Hygiene factors</b>: they prevent dissatisfaction but don't motivate. (Ch 13, s13)</p></details>
-<details><summary>Which Maslow level is "the desire for status and position"?</summary><p class="ans"><b>Self-esteem.</b> (Ch 13, s11)</p></details>
-<details><summary>Recording every sales receipt in a journal is bookkeeping or accounting?</summary><p class="ans"><b>Bookkeeping.</b> Summarizing it into reports and strategy = accounting. (Ch 14, s7)</p></details>
-<details><summary>Equipment worth 600,000 AED with a 10-year life. Annual depreciation?</summary><p class="ans"><b>60,000 AED</b> per year, recorded as an expense. (Ch 14, s14; sample Q2)</p></details>
-<details><summary>Assets 900,000; liabilities 350,000. Owner's equity?</summary><p class="ans"><b>550,000.</b> Equity = Assets − Liabilities. (Ch 14, s11–12)</p></details>
-<details><summary>Deciding <i>how to pay</i> for a new greenhouse (loan or owner's money) is which finance-manager decision?</summary><p class="ans"><b>Financing decision.</b> Deciding <i>whether</i> to build it = investment decision. (Ch 14, s13)</p></details>
-<details><summary>Who are "debtors"?</summary><p class="ans">People who <b>owe you</b> money. Creditors are people you owe. (Ch 14, s18)</p></details>
-<details><summary>Studying consumer demand before planting is selling or marketing?</summary><p class="ans"><b>Marketing.</b> (Ch 15, s6)</p></details>
-<details><summary>Which of the 4 Ps is "making sure the product is available at the right location"?</summary><p class="ans"><b>Place.</b> (Ch 15, s17)</p></details>
-<details><summary>Put STP in order.</summary><p class="ans"><b>Segmentation → Targeting → Positioning</b> → then choose the marketing mix. (Ch 15, s15)</p></details>
-<details><summary>In the commodity chain, where are small quantities from many farmers gathered together?</summary><p class="ans"><b>Assembly</b> market (farm gate → assembly → wholesale → retail). (Ch 15, s20)</p></details>
-<details><summary>Bringing paying visitors to your farm is called…</summary><p class="ans"><b>Agritourism.</b> (Ch 15, s22)</p></details>
+<p>Click an answer. You'll see right away whether it's correct, plus a short explanation and the slide to go back to.</p>
+<div class="quiz-bar">
+  <span class="quiz-score" id="quiz-score" aria-live="polite">Score: 0 / 0</span>
+  <span class="quiz-actions">
+    <button type="button" class="qbtn" id="quiz-showall">Show all answers</button>
+    <button type="button" class="qbtn ghost" id="quiz-reset">Start over</button>
+  </span>
+</div>
+<ol class="quiz" id="quiz-list"></ol>
+<noscript><p>The self-test needs JavaScript turned on.</p></noscript>
 </section>
+<script>
+(function(){
+var Q=[
+["A farmer chooses to grow tomatoes instead of cucumbers this season. Which economic decision is this?",["What to produce","How to produce","How much to produce","When to buy and sell"],0,"Choosing the crop is 'what'. 'How' is the mix of labour and machines, 'how much' is quantity, 'when' is timing.","Ch 9, S5"],
+["A farmer sells 20 kg a day at 15 AED/kg, and daily costs are 120 AED. What's the profit for a 30-day month?",["180","5,400","9,000","12,600"],1,"Revenue 20 × 15 × 30 = 9,000. Costs 120 × 30 = 3,600. Profit 9,000 − 3,600 = 5,400. 180 is only one day.","Ch 9, S17–20"],
+["Which management function means monitoring results, comparing them to a standard, and correcting problems?",["Planning","Implementation","Control","Staffing"],2,"Control is the 'feedback function'. Implementation is putting the plan into motion: coordinating, staffing, purchasing, supervising.","Ch 9, S7"],
+["Hiring workers and buying the seeds a plan needs is part of which function?",["Planning","Implementation","Control","Research"],1,"Implementation = getting the resources and overseeing the process. Staffing and purchasing fall under it.","Ch 9, S7"],
+["Farm management belongs to which field of economics?",["Macroeconomics","Microeconomics","International economics","Public finance"],1,"It looks at how one farm uses its own scarce resources. One unit = micro.","Ch 9, S8"],
+["\"Based on 20 years of rainfall data, there's a 25% chance of a dry season.\" This is…",["Uncertainty","Risk","Neither","Both equally"],1,"The probability is known from historical data, so it's risk.","Ch 10, S6–9"],
+["A brand-new crop disease appears that scientists have never seen. This is…",["Risk","Uncertainty","Production risk with known odds","Market risk"],1,"Nobody can put a probability on something completely new, so it's uncertainty.","Ch 10, S8–10"],
+["A student refuses the coin-flip bet because they don't want to risk losing any points. Their risk preference is…",["Risk loving","Risk neutral","Risk averse","Risk seeking"],2,"Avoiding any chance of loss = risk averse. Neutral means they don't care either way.","Ch 10, S4–5"],
+["A government changes its drought policy and farmers lose support. Which of the 5 sources of risk is this?",["Production risk","Institutional risk","Human risk","Financial risk"],1,"'Policy' means government rules, so it's institutional. A drought itself would be production risk.","Ch 10, S11"],
+["Why has farming become more risky over time, according to the slides?",["Farms have become smaller","Farmers have become more commercial","There are fewer pests","Prices are fixed by government"],1,"Commercial farms depend on markets, prices and loans, which adds risk.","Ch 10, S12"],
+["Which is the main risk-management method shown in Ch 10?",["Growing only one crop","Diversification","Selling at harvest","Ignoring weather forecasts"],1,"Growing several crops or enterprises means one failure doesn't wipe you out.","Ch 10, S17"],
+["A company sells tractors and seeds to farmers. Which sector is it in?",["Input sector","Output sector","Service sector","Government sector"],0,"Technology that helps production is sold in the input sector. Processing and distribution are the output sector.","Ch 11, S3"],
+["Plants grow with their roots hanging in the air and are fed by a nutrient mist. This is…",["Hydroponics","Aquaponics","Aeroponics","Aquaculture"],2,"Air + mist = aeroponics. In water = hydroponics. Fish + plants = aquaponics.","Ch 11, S28–30"],
+["In aquaponics, bacteria turn fish waste (ammonia) into what, which plants then use?",["Oxygen","Nitrates","Carbon dioxide","Salt"],1,"Ammonia → nitrites → nitrates. Nitrates are natural fertilizer, and the plants clean the water for the fish.","Ch 11, S31"],
+["Golden rice was genetically engineered to contain…",["Vitamin C","Iron","Vitamin A","Protein"],2,"Golden rice adds vitamin A to fight vitamin A deficiency.","Ch 11, S17"],
+["BST is a hormone that increases…",["Egg production by 10%","Milk production in cows by 30–40%","Fish growth by 80%","Wool production"],1,"BST (bovine somatotropin) raises milk production in cows by 30–40%.","Ch 11, S20"],
+["The feed conversion ratio for broilers went from 3.25 to 1.9. What does this mean?",["Chickens need more feed now","Chickens need less feed per pound of meat","Chickens grow slower","Nothing changed"],1,"Lower is better: less feed for the same meat.","Ch 11, S23"],
+["A mule (horse × donkey) is an example of…",["A transgenic animal","A GMO","A hybrid","A clone"],2,"A hybrid comes from crossing two varieties or species by breeding. Transgenic means a gene was inserted in a lab.","Ch 11, S16"],
+["A farmer's business fails and the bank takes the owner's house to pay the business debts. The business was most likely a…",["Corporation","Sole proprietorship","Cooperative","Franchise"],1,"Unlimited liability means personal assets pay the debts. Corporations protect personal assets.","Ch 12, S8–10"],
+["Which business type faces double taxation?",["Sole proprietorship","Partnership","Corporation","None of them"],2,"The corporation pays tax on its profit, then shareholders pay again on their dividends.","Ch 12, S10"],
+["A poultry processor buys the feed mill that supplies its farms. This is…",["Horizontal integration","Vertical integration (backward)","Vertical integration (forward)","A merger of equals"],1,"Moving toward your inputs = backward vertical integration. Buying another poultry processor would be horizontal.","Ch 12, S12–14"],
+["Farmers form a group to buy fertilizer in bulk at lower prices. Which kind of cooperative is this?",["Marketing cooperative","Service cooperative","Supply (purchasing) cooperative","Consumer cooperative"],2,"Buying inputs together = supply co-op. Selling outputs together = marketing co-op.","Ch 12, S19"],
+["What is the main goal of a cooperative?",["Maximize profit for investors","Serve its members at or near cost","Pay double taxes","Sell franchises"],1,"Co-ops are not formed to make profit. They serve the members who own them.","Ch 12, S17"],
+["A document listing the qualifications, experience and skills a farm supervisor must have is a…",["Job description","Job specification","Job analysis","Job orientation"],1,"Specification = about the person. Description = about the job (title, duties, hazards).","Ch 13, S5–6"],
+["Which of these belongs in a job description, not a job specification?",["Experience","Qualifications","Hazards","Emotional characteristics"],2,"Hazards describe the job itself. The others describe the person needed.","Ch 13, S5"],
+["An employee feels underpaid compared to a coworker doing the same work. Which theory explains this?",["Maslow's hierarchy","Adams' equity theory","Herzberg's two-factor theory","Profit maximization"],1,"Comparing yourself with others and judging fairness = Adams.","Ch 13, S12"],
+["According to Herzberg, good pay and job security are…",["Motivators","Hygiene factors","Self-actualization needs","Equity inputs"],1,"They prevent dissatisfaction but don't create motivation.","Ch 13, S13"],
+["Which Maslow level is 'the desire for status and position'?",["Social","Security","Self-esteem","Self-actualization"],2,"Self-esteem = status and position. Self-actualization = reaching your full potential.","Ch 13, S11"],
+["Recording every sales receipt in a journal is…",["Accounting","Bookkeeping","Auditing","Financing"],1,"Writing transactions down = bookkeeping. Summarizing, reporting and advising = accounting.","Ch 14, S7"],
+["Equipment worth 600,000 AED has a service life of 10 years. What's the yearly depreciation?",["6,000","60,000","600,000","6,000,000"],1,"600,000 ÷ 10 = 60,000 a year, recorded as an expense.","Ch 14, S14"],
+["Assets are 900,000 and liabilities are 350,000. What is the owner's equity?",["1,250,000","550,000","350,000","900,000"],1,"OE = A − L = 900,000 − 350,000 = 550,000.","Ch 14, S11–12"],
+["Deciding how to pay for a new greenhouse (bank loan or owner's money) is a…",["Investment decision","Financing decision","Marketing decision","Production decision"],1,"Financing = how to pay. Investment = whether and where to spend.","Ch 14, S13"],
+["Who are 'debtors'?",["People you owe money to","People who owe you money","Your shareholders","Your employees"],1,"Debtors owe you. Creditors are the people you owe.","Ch 14, S18"],
+["Studying consumer demand before planting is…",["Selling","Marketing","Bookkeeping","Diversification"],1,"Knowing demand before producing is marketing. Selling is taking whatever price the market gives.","Ch 15, S5–6"],
+["Which of the 4 Ps means making sure the product is available at the right location?",["Product","Price","Place","Promotion"],2,"Place = location and distribution. Promotion = telling customers (advertising).","Ch 15, S17"],
+["What is the correct STP order?",["Targeting → Segmentation → Positioning","Positioning → Targeting → Segmentation","Segmentation → Targeting → Positioning","Segmentation → Positioning → Targeting"],2,"First split the market, then choose a group, then decide how your product stands out.","Ch 15, S15"],
+["In the commodity chain, where are small quantities from many farmers gathered together?",["Farm gate","Assembly","Wholesale","Retail"],1,"Farm gate → Assembly → Wholesale → Retail. Assembly collects small amounts from many farmers.","Ch 15, S20"],
+["Bringing paying visitors to your farm (hayrides, tours) is called…",["Agritourism","Forward contracting","Pick-your-own","Food brokering"],0,"Agritourism = activities that bring visitors to the farm.","Ch 15, S22"]
+];
+Q.forEach(function(q){ var idx=q[1].map(function(_,k){return k}); for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=idx[k];idx[k]=idx[r];idx[r]=t}
+  var ans=q[1][q[2]]; q[1]=idx.map(function(k){return q[1][k]}); q[2]=q[1].indexOf(ans); });
+var list=document.getElementById('quiz-list'), scoreEl=document.getElementById('quiz-score');
+var answered=0, correct=0;
+function render(){
+  list.innerHTML=''; answered=0; correct=0; updateScore();
+  Q.forEach(function(q,i){
+    var li=document.createElement('li'); li.className='qcard';
+    var p=document.createElement('p'); p.className='qtext'; p.textContent=q[0]; li.appendChild(p);
+    var opts=document.createElement('div'); opts.className='qopts'; opts.setAttribute('role','group'); opts.setAttribute('aria-label','Answers for question '+(i+1));
+    q[1].forEach(function(t,j){
+      var b=document.createElement('button'); b.type='button'; b.className='qopt';
+      b.innerHTML='<span class="qletter">'+'ABCD'[j]+'</span><span></span>'; b.lastChild.textContent=t;
+      b.addEventListener('click',function(){answer(li,q,j)}); opts.appendChild(b);
+    });
+    li.appendChild(opts);
+    var fb=document.createElement('div'); fb.className='qfb'; fb.hidden=true; fb.setAttribute('aria-live','polite'); li.appendChild(fb);
+    list.appendChild(li);
+  });
+}
+function answer(li,q,j){
+  if(li.dataset.done) return;
+  li.dataset.done='1'; answered++; var ok=j===q[2]; if(ok) correct++;
+  reveal(li,q,j); updateScore();
+}
+function reveal(li,q,j){
+  var btns=li.querySelectorAll('.qopt');
+  btns.forEach(function(b,k){ b.disabled=true; if(k===q[2]) b.classList.add('right'); else if(k===j) b.classList.add('wrong'); });
+  var fb=li.querySelector('.qfb'), letter='ABCD'[q[2]];
+  var head = j==null ? '<b class="qnote">Answer: '+letter+'</b>' : (j===q[2] ? '<b class="qok">✓ Correct</b>' : '<b class="qno">✗ Wrong</b> The correct answer is <b>'+letter+'</b>.');
+  fb.innerHTML=head+' <span class="qwhy"></span> <span class="qslide"></span>';
+  fb.querySelector('.qwhy').textContent=q[3]; fb.querySelector('.qslide').textContent='('+q[4]+')';
+  fb.hidden=false;
+}
+function updateScore(){ scoreEl.textContent='Score: '+correct+' / '+answered+(answered===Q.length?'  ·  done!':'  ·  '+(Q.length-answered)+' left'); }
+document.getElementById('quiz-showall').addEventListener('click',function(){
+  list.querySelectorAll('.qcard').forEach(function(li,i){ if(!li.dataset.done){ li.dataset.done='shown'; reveal(li,Q[i],null); } });
+});
+document.getElementById('quiz-reset').addEventListener('click',render);
+render();
+})();
+</script>
 
 <footer>Built from the chapter 9–15 slides, the sample workout question and its solution file. Slide numbers match the PPT files' slide order.</footer>
 </div>
